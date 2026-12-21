@@ -28,6 +28,10 @@ public interface ExamAttemptJpaRepository extends JpaRepository<ExamAttemptEntit
     @Query(value = "SELECT EXISTS (SELECT 1 FROM exam_attempt WHERE exam_id = :examId)", nativeQuery = true)
     Boolean existsForExam(@Param("examId") int examId);
 
+    @Query(value = "SELECT EXISTS (SELECT 1 FROM exam_attempt WHERE student_id = :studentId AND status = :status)",
+            nativeQuery = true)
+    Boolean existsForStudentWithStatus(@Param("studentId") int studentId, @Param("status") String status);
+
     @Modifying
     @Query("UPDATE ExamAttemptEntity a SET a.status = :submitted, a.submittedAt = :submittedAt "
             + "WHERE a.attemptId = :attemptId AND a.status = :inProgress")

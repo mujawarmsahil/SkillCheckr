@@ -46,7 +46,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ addToast, removeToast, showSuccess, showError, showWarning, showInfo }}>
       {children}
-      <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+      <div className="fixed bottom-24 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none">
         {toasts.map((toast) => {
           let bgColor = "bg-slate-900 text-white";
           let borderAccent = "border-slate-700";
@@ -71,7 +71,7 @@ export function ToastProvider({ children }) {
               key={toast.id}
               className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-xl border ${borderAccent} ${bgColor} transition-all duration-300 transform translate-y-0`}
             >
-              <Icon name={iconName} className="w-5 h-5 flex-shrink-0 mt-0.5" />
+              <Icon name={iconName} className="w-5 h-5 shrink-0 mt-0.5" />
               <div className="flex-1 text-sm font-medium leading-5">{toast.message}</div>
               <button
                 onClick={() => removeToast(toast.id)}

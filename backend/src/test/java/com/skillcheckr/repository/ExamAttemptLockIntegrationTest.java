@@ -67,6 +67,15 @@ class ExamAttemptLockIntegrationTest {
     }
 
     @Test
+    void inProgressAttemptLookupMatchesOnlyThatStudentsOpenAttempts() {
+        assertThat(repository.hasInProgressAttemptForStudent(20)).isTrue();
+        assertThat(repository.hasInProgressAttemptForStudent(21)).isFalse();
+
+        jdbcTemplate.update("UPDATE exam_attempt SET status = 'SUBMITTED' WHERE attempt_id = 1");
+        assertThat(repository.hasInProgressAttemptForStudent(20)).isFalse();
+    }
+
+    @Test
     void expiredAttemptScanIncludesTheScheduledWindowForEffectiveExpiry() {
         var attempts = repository.findInProgressAttemptsAfterId(0, 250);
 
