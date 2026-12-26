@@ -95,7 +95,7 @@ export default function ManageExams({ onAddNew }) {
         {onAddNew && (
           <button
             onClick={onAddNew}
-            className="py-2.5 px-4 bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold rounded-xl shadow-sm transition-all flex items-center gap-2"
+            className="py-2.5 px-4 bg-orange-700 hover:bg-orange-800 text-white text-sm font-semibold rounded-xl shadow-sm transition-all flex items-center gap-2"
           >
             <Icon name="plus" className="w-4 h-4" />
             Add Exam
@@ -145,7 +145,7 @@ export default function ManageExams({ onAddNew }) {
         <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 space-y-3">
           <Icon name="file-text" className="w-10 h-10 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-700">No exams match your search criteria</h3>
-          <p className="text-xs text-slate-400">Adjust your filters or create a new exam</p>
+          <p className="text-xs text-slate-500">Adjust your filters or create a new exam</p>
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
@@ -190,7 +190,7 @@ export default function ManageExams({ onAddNew }) {
                       </td>
                       <td className="py-3 px-4 text-xs text-slate-500">
                         <div>{parseExamSchedule(exam).datePart}</div>
-                        <div className="text-slate-400">
+                        <div className="text-slate-500">
                           {parseExamSchedule(exam).startTimeStr} - {parseExamSchedule(exam).endTimeStr}
                         </div>
                       </td>
@@ -201,7 +201,7 @@ export default function ManageExams({ onAddNew }) {
                         <span className="font-semibold text-slate-800">
                           {exam.passing_marks || exam.passingMarks || 0}
                         </span>
-                        <span className="text-slate-400"> / {exam.total_marks || exam.totalMarks || 100}</span>
+                        <span className="text-slate-500"> / {exam.total_marks || exam.totalMarks || 100}</span>
                       </td>
                       <td className="py-3 px-4">
                         <span
@@ -236,7 +236,7 @@ export default function ManageExams({ onAddNew }) {
                           </button>
                           <button
                             onClick={() => handleDelete(examId)}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                             title="Delete exam"
                           >
                             <Icon name="trash" className="w-4 h-4" />
@@ -265,8 +265,9 @@ export default function ManageExams({ onAddNew }) {
                 </p>
               </div>
               <button
+                aria-label="Close"
                 onClick={() => setSelectedExam(null)}
-                className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"
+                className="p-1.5 text-slate-500 hover:text-slate-700 rounded-lg"
               >
                 <Icon name="x" className="w-5 h-5" />
               </button>
@@ -284,7 +285,7 @@ export default function ManageExams({ onAddNew }) {
                 examQuestions.map((q, idx) => (
                   <div key={q.question_id || q.questionId || idx} className="p-4 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
                     <div className="flex items-start gap-2">
-                      <span className="font-bold text-orange-600 text-sm">Q{idx + 1}.</span>
+                      <span className="font-bold text-orange-700 text-sm">Q{idx + 1}.</span>
                       <p className="text-sm font-semibold text-slate-800">{q.question}</p>
                     </div>
 
@@ -301,7 +302,7 @@ export default function ManageExams({ onAddNew }) {
                                   : "bg-white border-slate-200 text-slate-600"
                               }`}
                             >
-                              <span className="text-slate-400 mr-1">{String.fromCharCode(65 + oIdx)}:</span> {opt}
+                              <span className="text-slate-500 mr-1">{String.fromCharCode(65 + oIdx)}:</span> {opt}
                               {isCorrect && " (Correct)"}
                             </div>
                           );

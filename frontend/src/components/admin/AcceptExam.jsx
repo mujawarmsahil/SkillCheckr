@@ -190,7 +190,7 @@ export default function AcceptExam() {
 
                   return (
                     <tr key={examId} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3.5 px-4 font-mono text-xs text-slate-400">#{examId}</td>
+                      <td className="py-3.5 px-4 font-mono text-xs text-slate-500">#{examId}</td>
                       <td className="py-3.5 px-4 font-semibold text-slate-900">
                         {exam.exam_name || exam.examName}
                       </td>
@@ -201,7 +201,7 @@ export default function AcceptExam() {
                       </td>
                       <td className="py-3.5 px-4 text-xs text-slate-500">
                         <div>{parseExamSchedule(exam).datePart}</div>
-                        <div className="text-slate-400">{parseExamSchedule(exam).startTimeStr} - {parseExamSchedule(exam).endTimeStr}</div>
+                        <div className="text-slate-500">{parseExamSchedule(exam).startTimeStr} - {parseExamSchedule(exam).endTimeStr}</div>
                       </td>
                       <td className="py-3.5 px-4 text-xs font-medium text-slate-600">
                         {exam.duration_minutes || exam.durationMinutes || 60}m
@@ -240,7 +240,7 @@ export default function AcceptExam() {
                             <>
                               <button
                                 onClick={() => handleApproveExam(examId)}
-                                className="py-1 px-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1"
+                                className="py-1 px-2.5 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1"
                               >
                                 <Icon name="check" className="w-3.5 h-3.5" />
                                 Approve
@@ -267,7 +267,7 @@ export default function AcceptExam() {
 
                           <button
                             onClick={() => handleDeleteExam(examId)}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                             title="Delete exam"
                           >
                             <Icon name="trash" className="w-4 h-4" />

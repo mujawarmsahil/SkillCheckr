@@ -65,12 +65,12 @@ export default function ManageResults() {
 
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Total Attempts</span>
+          <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider block">Total Attempts</span>
           <p className="text-2xl font-black text-slate-900 mt-1">{totalSubmissions}</p>
         </div>
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
-          <span className="text-[10px] font-bold text-emerald-600 uppercase tracking-wider block">Passed</span>
-          <p className="text-2xl font-black text-emerald-600 mt-1">{passedCount}</p>
+          <span className="text-[10px] font-bold text-emerald-700 uppercase tracking-wider block">Passed</span>
+          <p className="text-2xl font-black text-emerald-700 mt-1">{passedCount}</p>
         </div>
         <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-sm">
           <span className="text-[10px] font-bold text-rose-600 uppercase tracking-wider block">Failed</span>
@@ -157,10 +157,10 @@ export default function ManageResults() {
 
                   return (
                     <tr key={rId || idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3.5 px-4 font-mono text-xs text-slate-400">#{rId}</td>
+                      <td className="py-3.5 px-4 font-mono text-xs text-slate-500">#{rId}</td>
                       <td className="py-3.5 px-4">
                         <div className="font-semibold text-slate-900">{sName}</div>
-                        <div className="text-[11px] text-slate-400">ID: #{res.student_id || res.studentId}</div>
+                        <div className="text-[11px] text-slate-500">ID: #{res.student_id || res.studentId}</div>
                       </td>
                       <td className="py-3.5 px-4 font-medium text-slate-800">{eName}</td>
                       <td className="py-3.5 px-4">
@@ -190,7 +190,7 @@ export default function ManageResults() {
                       <td className="py-3.5 px-4 text-right">
                         <button
                           onClick={() => setSelectedResult(res)}
-                          className="px-2.5 py-1 text-xs font-semibold text-orange-600 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-colors inline-flex items-center gap-1"
+                          className="px-2.5 py-1 text-xs font-semibold text-orange-700 hover:text-orange-800 hover:bg-orange-50 rounded-lg transition-colors inline-flex items-center gap-1"
                         >
                           <Icon name="eye" className="w-3.5 h-3.5" />
                           View
@@ -214,8 +214,9 @@ export default function ManageResults() {
                 Result #{selectedResult.result_id || selectedResult.resultId}
               </h3>
               <button
+                aria-label="Close"
                 onClick={() => setSelectedResult(null)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200 transition-colors"
+                className="text-slate-500 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200 transition-colors"
               >
                 <Icon name="x" className="w-4 h-4" />
               </button>
@@ -224,25 +225,25 @@ export default function ManageResults() {
             <div className="p-5 space-y-4">
               <div className="grid grid-cols-2 gap-3 text-xs">
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Student</span>
+                  <span className="text-[10px] text-slate-500 font-bold uppercase block">Student</span>
                   <p className="font-bold text-slate-900 mt-0.5">
                     {selectedResult.student_name || selectedResult.studentName || `Student #${selectedResult.student_id || selectedResult.studentId}`}
                   </p>
                 </div>
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Exam</span>
+                  <span className="text-[10px] text-slate-500 font-bold uppercase block">Exam</span>
                   <p className="font-bold text-slate-900 mt-0.5">
                     {selectedResult.exam_name || selectedResult.examName}
                   </p>
                 </div>
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Subject</span>
+                  <span className="text-[10px] text-slate-500 font-bold uppercase block">Subject</span>
                   <p className="font-bold text-slate-900 mt-0.5">
                     {selectedResult.subject_name || selectedResult.subjectName || "General"}
                   </p>
                 </div>
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
-                  <span className="text-[10px] text-slate-400 font-bold uppercase block">Submitted At</span>
+                  <span className="text-[10px] text-slate-500 font-bold uppercase block">Submitted At</span>
                   <p className="font-bold text-slate-900 mt-0.5">
                     {formatUtcTimestamp(selectedResult.submitted_at || selectedResult.submittedAt || "N/A")}
                   </p>

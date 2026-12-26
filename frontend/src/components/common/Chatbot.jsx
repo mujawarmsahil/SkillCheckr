@@ -96,7 +96,7 @@ export default function Chatbot({ context = null, title = "AI Assistant" }) {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Open AI assistant"
-        className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-2xl bg-orange-500 hover:bg-orange-600 text-white shadow-xl transition-all flex items-center justify-center"
+        className="fixed bottom-5 right-5 z-[60] w-14 h-14 rounded-2xl bg-orange-700 hover:bg-orange-800 text-white shadow-xl transition-all flex items-center justify-center"
       >
         <Icon name="chat" className="w-7 h-7" />
       </button>
@@ -104,9 +104,9 @@ export default function Chatbot({ context = null, title = "AI Assistant" }) {
   }
 
   return (
-    <div className="fixed bottom-5 right-5 z-[60] w-[92vw] max-w-md h-[70vh] max-h-[70vh] bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+    <div role="dialog" aria-label="AI assistant" className="fixed bottom-5 right-5 z-[60] w-[92vw] max-w-md h-[70vh] max-h-[70vh] bg-slate-900 border border-slate-700 rounded-3xl shadow-2xl flex flex-col overflow-hidden">
       <div className="p-4 bg-slate-900 border-b border-slate-700 flex items-center justify-between">
-        <h3 className="text-sm font-bold text-white truncate">{context?.examName || title}</h3>
+        <h2 className="text-sm font-bold text-white truncate">{context?.examName || title}</h2>
         <button
           type="button"
           onClick={closeAssistant}
@@ -126,7 +126,7 @@ export default function Chatbot({ context = null, title = "AI Assistant" }) {
             <div
               className={`max-w-[85%] px-4 py-3 rounded-2xl text-sm leading-relaxed ${
                 message.sender === "user"
-                  ? "bg-orange-500 text-white rounded-br-sm"
+                  ? "bg-orange-700 text-white rounded-br-sm"
                   : "bg-slate-800 text-slate-100 rounded-bl-sm"
               }`}
             >
@@ -180,7 +180,7 @@ export default function Chatbot({ context = null, title = "AI Assistant" }) {
             type="button"
             onClick={() => sendMessage(input)}
             disabled={isLoading || !input.trim()}
-            className="px-4 py-2.5 bg-orange-500 hover:bg-orange-600 disabled:opacity-40 text-white text-sm font-bold rounded-xl transition-all"
+            className="px-4 py-2.5 bg-orange-700 hover:bg-orange-800 disabled:opacity-40 text-white text-sm font-bold rounded-xl transition-all"
           >
             Send
           </button>

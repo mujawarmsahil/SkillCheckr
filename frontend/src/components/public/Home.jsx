@@ -52,7 +52,7 @@ export default function Home() {
             {isAuthenticated ? (
               <Link
                 to={`/dashboard/${(role || "student").toLowerCase()}`}
-                className="w-full sm:w-auto py-3.5 px-8 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold rounded-2xl shadow-lg hover:shadow-orange-500/25 transition-all text-sm flex items-center justify-center gap-2"
+                className="w-full sm:w-auto py-3.5 px-8 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 text-white font-bold rounded-2xl shadow-lg hover:shadow-orange-500/25 transition-all text-sm flex items-center justify-center gap-2"
               >
                 <Icon name="book" className="w-5 h-5" />
                 Go to {role} Dashboard →
@@ -61,7 +61,7 @@ export default function Home() {
               <>
                 <Link
                   to="/authentication"
-                  className="w-full sm:w-auto py-3.5 px-8 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold rounded-2xl shadow-lg hover:shadow-orange-500/25 transition-all text-sm flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto py-3.5 px-8 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 text-white font-bold rounded-2xl shadow-lg hover:shadow-orange-500/25 transition-all text-sm flex items-center justify-center gap-2"
                 >
                   <Icon name="book" className="w-5 h-5" />
                   Enter as Contender (Student)
@@ -91,7 +91,7 @@ export default function Home() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white p-6 rounded-3xl border border-slate-200 shadow-sm space-y-3 hover:shadow-md transition-shadow">
-            <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-600 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-2xl bg-orange-50 text-orange-700 flex items-center justify-center">
               <Icon name="check-circle" className="w-6 h-6" />
             </div>
             <h3 className="text-base font-bold text-slate-900">Automatic MCQ Scoring</h3>

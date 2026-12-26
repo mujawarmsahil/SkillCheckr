@@ -31,11 +31,11 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen bg-slate-50">
-      <div className="bg-white border-b border-slate-200">
+      <header className="bg-white border-b border-slate-200">
         <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3 sm:gap-4 min-w-0">
-              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-500 text-white flex items-center justify-center font-bold text-lg sm:text-xl shadow-sm overflow-hidden border-2 border-orange-100 shrink-0">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-orange-700 text-white flex items-center justify-center font-bold text-lg sm:text-xl shadow-sm overflow-hidden border-2 border-orange-100 shrink-0">
                 {user?.profileImage ? (
                   <img
                     src={user.profileImage}
@@ -64,7 +64,7 @@ export default function DashboardPage() {
             <div className="flex items-center gap-2 sm:gap-2.5 w-full sm:w-auto">
               <button
                 onClick={() => setIsEditProfileOpen(true)}
-                className="flex-1 sm:flex-initial py-2.5 px-4 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm hover:shadow"
+                className="flex-1 sm:flex-initial py-2.5 px-4 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 shadow-sm hover:shadow"
               >
                 <Icon name="edit" className="w-4 h-4" />
                 <span>Edit Profile</span>
@@ -79,15 +79,15 @@ export default function DashboardPage() {
             </div>
           </div>
         </div>
-      </div>
+      </header>
 
-      <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
+      <main className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
         <Suspense fallback={<PageLoader />}>
           {activeRole === "admin" && <AdminDashboard />}
           {activeRole === "teacher" && <TeacherDashboard />}
           {activeRole === "student" && <StudentDashboard />}
         </Suspense>
-      </div>
+      </main>
 
       <Chatbot />
 

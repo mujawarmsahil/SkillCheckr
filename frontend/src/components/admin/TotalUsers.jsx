@@ -115,7 +115,7 @@ export default function TotalUsers() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 min-h-[120px]">
-          <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center shrink-0">
             <Icon name="book" className="w-6 h-6" />
           </div>
           <div>
@@ -136,16 +136,17 @@ export default function TotalUsers() {
 
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center min-h-[120px]">
           {totalUsers === 0 ? (
-            <div className="w-full flex flex-col items-center justify-center text-slate-400 py-2">
+            <div className="w-full flex flex-col items-center justify-center text-slate-500 py-2">
               <Icon name="users" className="w-6 h-6 mb-1 text-slate-300" />
               <span className="text-xs font-medium">No users registered yet</span>
             </div>
           ) : (
             <div className="w-full flex items-center justify-between gap-3">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 relative">
+              <div aria-hidden="true" className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 relative">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
                     <Pie
+                      rootTabIndex={-1}
                       data={chartData}
                       cx="50%"
                       cy="50%"
@@ -178,7 +179,7 @@ export default function TotalUsers() {
 
               <div className="flex flex-col justify-center gap-1.5 flex-1 min-w-0">
                 <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Ratio</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Ratio</span>
                   <span className="text-[11px] font-bold text-slate-700">{totalUsers} Total</span>
                 </div>
                 {chartData.map((item, idx) => {
@@ -191,7 +192,7 @@ export default function TotalUsers() {
                       </div>
                       <div className="flex items-center gap-1 pl-1 shrink-0">
                         <span className="font-bold text-slate-900">{item.value}</span>
-                        <span className="text-[10px] text-slate-400 font-medium">({pct}%)</span>
+                        <span className="text-[10px] text-slate-500 font-medium">({pct}%)</span>
                       </div>
                     </div>
                   );
@@ -207,7 +208,7 @@ export default function TotalUsers() {
           <button
             onClick={() => setActiveTab("STUDENTS")}
             className={`flex-1 sm:flex-initial px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-              activeTab === "STUDENTS" ? "bg-white text-orange-600 shadow-sm" : "text-slate-500 hover:text-slate-800"
+              activeTab === "STUDENTS" ? "bg-white text-orange-700 shadow-sm" : "text-slate-600 hover:text-slate-800"
             }`}
           >
             Students ({students.length})
@@ -215,7 +216,7 @@ export default function TotalUsers() {
           <button
             onClick={() => setActiveTab("TEACHERS")}
             className={`flex-1 sm:flex-initial px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-              activeTab === "TEACHERS" ? "bg-white text-orange-600 shadow-sm" : "text-slate-500 hover:text-slate-800"
+              activeTab === "TEACHERS" ? "bg-white text-orange-700 shadow-sm" : "text-slate-600 hover:text-slate-800"
             }`}
           >
             Teachers ({teachers.length})
@@ -229,7 +230,7 @@ export default function TotalUsers() {
                 key={st}
                 onClick={() => setStatusFilter(st)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-all ${
-                  statusFilter === st ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"
+                  statusFilter === st ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-800"
                 }`}
               >
                 {st === "ALL" ? "All" : st.charAt(0) + st.slice(1).toLowerCase()}
@@ -259,7 +260,7 @@ export default function TotalUsers() {
         <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 space-y-3">
           <Icon name="users" className="w-10 h-10 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-700">No users found</h3>
-          <p className="text-xs text-slate-400">Try adjusting your search criteria or filter status.</p>
+          <p className="text-xs text-slate-500">Try adjusting your search criteria or filter status.</p>
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -286,7 +287,7 @@ export default function TotalUsers() {
 
                   return (
                     <tr key={id || idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3.5 px-4 font-mono text-xs text-slate-400">#{id}</td>
+                      <td className="py-3.5 px-4 font-mono text-xs text-slate-500">#{id}</td>
                       <td className="py-3.5 px-4">
                         <div className="flex items-center gap-3">
                           <div className="w-8 h-8 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-xs shrink-0">
@@ -294,12 +295,12 @@ export default function TotalUsers() {
                           </div>
                           <div>
                             <div className="font-semibold text-slate-900">{name}</div>
-                            <div className="text-[11px] text-slate-400">{activeTab === "STUDENTS" ? "Student" : "Teacher"}</div>
+                            <div className="text-[11px] text-slate-500">{activeTab === "STUDENTS" ? "Student" : "Teacher"}</div>
                           </div>
                         </div>
                       </td>
                       <td className="py-3.5 px-4 text-xs text-slate-600">{email}</td>
-                      <td className="py-3.5 px-4 text-xs text-slate-400">{contact}</td>
+                      <td className="py-3.5 px-4 text-xs text-slate-500">{contact}</td>
                       <td className="py-3.5 px-4">
                         <span
                           className={`text-xs font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 ${
@@ -327,7 +328,7 @@ export default function TotalUsers() {
 
                           <button
                             onClick={() => (activeTab === "STUDENTS" ? handleDeleteStudent(id) : handleDeleteTeacher(id))}
-                            className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                            className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                             title="Deactivate account"
                           >
                             <Icon name="trash" className="w-4 h-4" />

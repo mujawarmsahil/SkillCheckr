@@ -37,7 +37,7 @@ export default function Values() {
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {values.map((v, i) => (
           <div key={i} className="p-5 bg-white border border-slate-200 rounded-2xl shadow-sm space-y-2">
-            <div className="flex items-center gap-2.5 text-orange-500 font-bold text-base">
+            <div className="flex items-center gap-2.5 text-orange-700 font-bold text-base">
               <Icon name={v.icon} className="w-5 h-5" />
               <span className="text-slate-900">{v.title}</span>
             </div>

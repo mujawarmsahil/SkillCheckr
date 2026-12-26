@@ -63,7 +63,7 @@ export default function StudentResults() {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center">
             <Icon name="book" className="w-6 h-6" />
           </div>
           <div>
@@ -73,12 +73,12 @@ export default function StudentResults() {
         </div>
 
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
-          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+          <div className="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center">
             <Icon name="check-circle" className="w-6 h-6" />
           </div>
           <div>
             <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Passed Tests</span>
-            <p className="text-2xl font-black text-emerald-600 mt-0.5">{passedExams}</p>
+            <p className="text-2xl font-black text-emerald-700 mt-0.5">{passedExams}</p>
           </div>
         </div>
 
@@ -92,7 +92,7 @@ export default function StudentResults() {
             </span>
             <p className="text-2xl font-black text-blue-600 mt-0.5">{avgPercentage}%</p>
             {awaitingGrading > 0 && (
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-[11px] text-slate-500 mt-0.5">
                 {awaitingGrading} awaiting teacher grading
               </p>
             )}
@@ -109,7 +109,7 @@ export default function StudentResults() {
         <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 space-y-3">
           <Icon name="award" className="w-10 h-10 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-700">No attempts recorded yet</h3>
-          <p className="text-xs text-slate-400">Complete an exam to see your results.</p>
+          <p className="text-xs text-slate-500">Complete an exam to see your results.</p>
         </div>
       ) : (
         <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
@@ -181,7 +181,7 @@ export default function StudentResults() {
                           {r.status}
                         </span>
                       </td>
-                      <td className="py-3.5 px-4 text-right text-xs text-slate-400">
+                      <td className="py-3.5 px-4 text-right text-xs text-slate-500">
                         {formatUtcTimestamp(submittedAt)}
                       </td>
                     </tr>

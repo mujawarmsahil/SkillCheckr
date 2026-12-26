@@ -343,14 +343,14 @@ export default function AddExam({ onExamCreated }) {
         <div className="flex items-center gap-2 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
           <span
             className={`px-3 py-1.5 rounded-lg transition-all ${
-              step === 1 ? "bg-orange-500 text-white shadow-sm" : "text-slate-600"
+              step === 1 ? "bg-orange-700 text-white shadow-sm" : "text-slate-600"
             }`}
           >
             1. Exam Details
           </span>
           <span
             className={`px-3 py-1.5 rounded-lg transition-all ${
-              step === 2 ? "bg-orange-500 text-white shadow-sm" : "text-slate-400"
+              step === 2 ? "bg-orange-700 text-white shadow-sm" : "text-slate-600"
             }`}
           >
             2. Question Set ({questionsList.length})
@@ -376,20 +376,21 @@ export default function AddExam({ onExamCreated }) {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-600 flex items-center justify-center font-bold text-sm">
+                    <div className="w-8 h-8 rounded-lg bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-sm">
                       MCQ
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-800">Multiple Choice Questions</h4>
+                      <h3 className="text-sm font-bold text-slate-800">Multiple Choice Questions</h3>
                       <p className="text-xs text-slate-500">4 Options with single correct answer. Auto-graded.</p>
                     </div>
                   </div>
                   <input
                     type="radio"
                     name="examType"
+                    aria-label="Multiple Choice Questions"
                     checked={examData.examType === "MCQ"}
                     onChange={() => {}}
-                    className="h-4 w-4 text-orange-500 focus:ring-orange-400"
+                    className="h-4 w-4 text-orange-700 focus:ring-orange-400"
                   />
                 </div>
               </div>
@@ -404,20 +405,21 @@ export default function AddExam({ onExamCreated }) {
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center font-bold text-sm">
+                    <div className="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-sm">
                       Q&A
                     </div>
                     <div>
-                      <h4 className="text-sm font-bold text-slate-800">Question & Answer</h4>
+                      <h3 className="text-sm font-bold text-slate-800">Question & Answer</h3>
                       <p className="text-xs text-slate-500">Written answers graded against a sample answer.</p>
                     </div>
                   </div>
                   <input
                     type="radio"
                     name="examType"
+                    aria-label="Question and Answer"
                     checked={examData.examType === "QUESTION_ANSWER"}
                     onChange={() => {}}
-                    className="h-4 w-4 text-orange-500 focus:ring-orange-400"
+                    className="h-4 w-4 text-orange-700 focus:ring-orange-400"
                   />
                 </div>
               </div>
@@ -426,10 +428,11 @@ export default function AddExam({ onExamCreated }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="sm:col-span-3">
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="exam-examName" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Exam Title
               </label>
               <input
+                id="exam-examName"
                 type="text"
                 name="examName"
                 value={examData.examName}
@@ -441,10 +444,11 @@ export default function AddExam({ onExamCreated }) {
             </div>
 
             <div className="sm:col-span-3">
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="exam-subjectId" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Subject
               </label>
               <select
+                id="exam-subjectId"
                 name="subjectId"
                 value={examData.subjectId}
                 onChange={handleExamChange}
@@ -479,10 +483,11 @@ export default function AddExam({ onExamCreated }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="exam-startDate" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Exam Date
               </label>
               <input
+                id="exam-startDate"
                 type="date"
                 name="startDate"
                 min={getMinimumExamDate()}
@@ -501,10 +506,11 @@ export default function AddExam({ onExamCreated }) {
               Times are in your time zone ({Intl.DateTimeFormat().resolvedOptions().timeZone}). Students see them in theirs.
             </p>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="exam-startTime" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Start Time
               </label>
               <input
+                id="exam-startTime"
                 type="time"
                 name="startTime"
                 value={examData.startTime}
@@ -515,10 +521,11 @@ export default function AddExam({ onExamCreated }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="exam-endTime" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 End Time
               </label>
               <input
+                id="exam-endTime"
                 type="time"
                 name="endTime"
                 value={examData.endTime}
@@ -529,10 +536,11 @@ export default function AddExam({ onExamCreated }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="exam-durationMinutes" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Duration (Minutes)
               </label>
               <input
+                id="exam-durationMinutes"
                 type="number"
                 name="durationMinutes"
                 value={examData.durationMinutes}
@@ -546,10 +554,11 @@ export default function AddExam({ onExamCreated }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="exam-totalMarks" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Total Marks
               </label>
               <input
+                id="exam-totalMarks"
                 type="number"
                 name="totalMarks"
                 value={examData.totalMarks}
@@ -562,10 +571,11 @@ export default function AddExam({ onExamCreated }) {
             </div>
 
             <div>
-              <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
+              <label htmlFor="exam-passingMarks" className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Passing Marks
               </label>
               <input
+                id="exam-passingMarks"
                 type="number"
                 name="passingMarks"
                 value={examData.passingMarks}
@@ -583,7 +593,7 @@ export default function AddExam({ onExamCreated }) {
             <button
               type="submit"
               disabled={loading}
-              className="py-3 px-6 bg-orange-500 hover:bg-orange-600 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2"
+              className="py-3 px-6 bg-orange-700 hover:bg-orange-800 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2"
             >
               {loading ? "Creating..." : "Proceed to Add Questions →"}
             </button>
@@ -637,7 +647,7 @@ export default function AddExam({ onExamCreated }) {
                 {examData.examType === "MCQ" ? "New Multiple Choice Question" : "New Question & Answer Prompt"}
               </span>
               <span className="text-xs text-slate-500 font-medium">
-                Total in set: <span className="text-orange-600 font-bold">{questionsList.length}</span>
+                Total in set: <span className="text-orange-700 font-bold">{questionsList.length}</span>
               </span>
             </div>
 
@@ -676,6 +686,7 @@ export default function AddExam({ onExamCreated }) {
                       <input
                         type="radio"
                         name="correctOptionRadio"
+                        aria-label={`Option ${num} is correct`}
                         checked={isChecked}
                         onChange={() => {
                           if (optVal.trim()) {
@@ -684,7 +695,7 @@ export default function AddExam({ onExamCreated }) {
                             showWarning(`Enter option ${num} before selecting it as correct`);
                           }
                         }}
-                        className="h-4 w-4 text-emerald-600 focus:ring-emerald-500 cursor-pointer"
+                        className="h-4 w-4 text-emerald-700 focus:ring-emerald-500 cursor-pointer"
                       />
                       <span className="text-xs font-bold text-slate-500 w-6">
                         {String.fromCharCode(64 + num)}.
@@ -793,13 +804,13 @@ export default function AddExam({ onExamCreated }) {
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex items-start gap-2">
-                        <span className="font-bold text-orange-600 text-sm">Q{idx + 1}.</span>
+                        <span className="font-bold text-orange-700 text-sm">Q{idx + 1}.</span>
                         <p className="text-sm font-semibold text-slate-800">{q.question}</p>
                       </div>
                       <button
                         type="button"
                         onClick={() => handleRemoveQuestion(idx)}
-                        className="text-slate-400 hover:text-rose-600 p-1 transition-colors"
+                        className="text-slate-500 hover:text-rose-600 p-1 transition-colors"
                         title="Remove question"
                       >
                         <Icon name="trash" className="w-4 h-4" />
@@ -819,7 +830,7 @@ export default function AddExam({ onExamCreated }) {
                                   : "bg-slate-50 border-slate-100 text-slate-600"
                               }`}
                             >
-                              <span className="text-slate-400 mr-1.5">{String.fromCharCode(65 + oIdx)}:</span>
+                              <span className="text-slate-500 mr-1.5">{String.fromCharCode(65 + oIdx)}:</span>
                               {opt}
                               {isCorrect && " ✓"}
                             </div>
@@ -832,7 +843,7 @@ export default function AddExam({ onExamCreated }) {
                           <span className="font-semibold text-slate-700">Sample Answer:</span>{" "}
                           {q.sampleAnswer || "None specified"}
                         </p>
-                        <p className="text-slate-400">
+                        <p className="text-slate-500">
                           Marks: {q.marks} | Word limit: {q.wordLimit} words
                         </p>
                       </div>
@@ -856,7 +867,7 @@ export default function AddExam({ onExamCreated }) {
               type="button"
               disabled={loading || questionsList.length === 0}
               onClick={handleFinalSubmit}
-              className="py-3 px-8 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm disabled:opacity-50"
+              className="py-3 px-8 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-2 text-sm disabled:opacity-50"
             >
               {loading
                 ? "Submitting..."

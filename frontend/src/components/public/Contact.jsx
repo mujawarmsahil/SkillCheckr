@@ -32,7 +32,7 @@ export default function Contact() {
     <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       <div className="text-center space-y-1">
         <h1 className="text-3xl font-black text-slate-900 tracking-tight">
-          Get in Touch with <span className="text-orange-500">SkillCheckr</span>
+          Get in Touch with <span className="text-orange-700">SkillCheckr</span>
         </h1>
         <p className="text-sm text-slate-500">
           Have questions about institutional licensing, custom testing, or platform support?
