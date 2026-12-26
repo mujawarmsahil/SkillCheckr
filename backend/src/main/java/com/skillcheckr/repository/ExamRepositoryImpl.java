@@ -16,7 +16,6 @@ import java.util.Map;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
@@ -32,7 +31,6 @@ import com.skillcheckr.model.Exam;
 import com.skillcheckr.model.ExamRegistration;
 import com.skillcheckr.model.Student;
 import com.skillcheckr.model.Subject;
-import com.skillcheckr.persistence.entity.ExamEntity;
 import com.skillcheckr.persistence.repository.ExamJpaRepository;
 import com.skillcheckr.persistence.repository.ExamQuestionJpaRepository;
 import com.skillcheckr.persistence.repository.ExamRegistrationJpaRepository;
@@ -256,10 +254,6 @@ public class ExamRepositoryImpl implements ExamRepository {
 		examQuestionRepository.deleteByExamId(examId);
 		examRepository.deleteById(examId);
 		return true;
-	}
-
-	private boolean examExists(int examId) {
-		return examRepository.countExam(examId) > 0;
 	}
 
 	@Override

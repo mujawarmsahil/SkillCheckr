@@ -8,14 +8,12 @@ import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.Optional;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
 
 import com.skillcheckr.model.ExamResultDTO;
-import com.skillcheckr.persistence.entity.ResultEntity;
 import com.skillcheckr.persistence.repository.ResultJpaRepository;
 import com.skillcheckr.model.ExamSubmissionSummaryDTO;
 import com.skillcheckr.mapper.ExamResultRowMapper;

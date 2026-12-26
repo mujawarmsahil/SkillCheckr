@@ -23,7 +23,6 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.skillcheckr.constant.ExamConstants;
-import com.skillcheckr.constant.RoleConstants;
 import com.skillcheckr.exception.BadRequestException;
 import com.skillcheckr.exception.ForbiddenException;
 import com.skillcheckr.exception.ResourceNotFoundException;

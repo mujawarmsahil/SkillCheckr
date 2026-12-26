@@ -3,7 +3,6 @@ package com.skillcheckr.support;
 import static org.mockito.ArgumentMatchers.anyInt;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
