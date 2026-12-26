@@ -29,7 +29,11 @@ import org.springframework.transaction.annotation.Transactional;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = Replace.NONE)
-@TestPropertySource(properties = "spring.jpa.hibernate.ddl-auto=none")
+// Its own database: this test drops and recreates tables that other tests in the shared one depend on.
+@TestPropertySource(properties = {
+        "spring.jpa.hibernate.ddl-auto=none",
+        "spring.datasource.url=jdbc:h2:mem:attemptlock;DB_CLOSE_DELAY=-1;MODE=MySQL"
+})
 @Import(ExamAttemptRepositoryImpl.class)
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
 class ExamAttemptLockIntegrationTest {
