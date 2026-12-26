@@ -103,7 +103,7 @@ in older skill files. Use the files listed here.
 | Root build | `npm run build` | Frontend build plus backend JAR, tests skipped |
 | Pre-commit | `npm run install:hooks`, then `npm run precommit` | Lint and backend `test-compile`; not full tests/build |
 
-CI uses Node.js 22.12.0 and Java 21 (Temurin). The README states lower Node
+CI uses Node.js 22.22.2 and Java 21 (Temurin). The README states lower Node
 minimums, so CI is the stricter reference.
 
 ## Environment constraints
