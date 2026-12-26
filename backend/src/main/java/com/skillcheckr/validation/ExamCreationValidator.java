@@ -62,11 +62,15 @@ public final class ExamCreationValidator {
             throw new BadRequestException(
                     "Exam duration must not exceed " + ExamConstants.EXAM_MAX_DURATION_MINUTES + " minutes");
         }
-        if (!exam.getEndTime().isAfter(exam.getStartTime())) {
+        if (exam.getEndTime().equals(exam.getStartTime())) {
             throw new BadRequestException("Exam end time must be after the start time");
         }
 
+        // Times are UTC, so an ordinary local window can cross midnight here and end "earlier".
         long windowMinutes = Duration.between(exam.getStartTime(), exam.getEndTime()).toMinutes();
+        if (windowMinutes < 0) {
+            windowMinutes += Duration.ofDays(1).toMinutes();
+        }
         if (exam.getDurationMinutes() > windowMinutes) {
             throw new BadRequestException(
                     "Exam duration cannot be longer than the scheduled exam window");

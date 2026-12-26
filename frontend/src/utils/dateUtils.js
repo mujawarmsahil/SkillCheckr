@@ -17,6 +17,29 @@ export const isExamDateTooSoon = (examDate, leadDays = EXAM_MIN_LEAD_TIME_DAYS, 
   return datePart < getMinimumExamDate(leadDays, referenceDate);
 };
 
+const toTimeInputValue = (date) =>
+  `${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
+
+/**
+ * Converts the date and times a teacher picked, in their own time zone, to the UTC values the API
+ * stores. An end_time earlier than start_time means the window runs past midnight UTC.
+ */
+export const toUtcExamWindow = ({ startDate, startTime, endTime }) => {
+  const start = new Date(`${startDate}T${startTime}`).toISOString();
+  const end = new Date(`${startDate}T${endTime}`).toISOString();
+  return { date: start.slice(0, 16), start_time: start.slice(11, 16), end_time: end.slice(11, 16) };
+};
+
+/** Shows a server timestamp, which is UTC when it carries no offset, in the reader's time zone. */
+export const formatUtcTimestamp = (value) => {
+  const iso = String(value ?? "").trim().replace(" ", "T");
+  const ms = parseServerTimestamp(iso) ?? parseServerTimestamp(`${iso}Z`);
+  if (ms === null) return String(value ?? "");
+  const date = new Date(ms);
+  return `${toDateInputValue(date)} ${toTimeInputValue(date)}`;
+};
+
+/** Reads an exam's UTC schedule. The returned date and time strings are in the reader's time zone. */
 export const parseExamSchedule = (exam, referenceDate = new Date()) => {
   if (!exam) {
     return {
@@ -57,17 +80,14 @@ export const parseExamSchedule = (exam, referenceDate = new Date()) => {
     day = parts[2] || 1;
   }
 
-  const startTimeStr = exam.start_time || exam.startTime || "00:00";
-  const endTimeStr = exam.end_time || exam.endTime || "23:59";
+  const [sh, sm] = String(exam.start_time || exam.startTime || "00:00").split(":").map((v) => parseInt(v, 10) || 0);
+  const [eh, em] = String(exam.end_time || exam.endTime || "23:59").split(":").map((v) => parseInt(v, 10) || 0);
 
-  const [sh, sm] = String(startTimeStr).split(":").map((v) => parseInt(v, 10) || 0);
-  const [eh, em] = String(endTimeStr).split(":").map((v) => parseInt(v, 10) || 0);
+  const startDateTime = new Date(Date.UTC(year, month - 1, day, sh, sm));
+  const endDateTime = new Date(Date.UTC(year, month - 1, day, eh, em));
 
-  const startDateTime = new Date(year, month - 1, day, sh, sm, 0, 0);
-  const endDateTime = new Date(year, month - 1, day, eh, em, 0, 0);
-
-  if (endDateTime < startDateTime) {
-    endDateTime.setDate(endDateTime.getDate() + 1);
+  if (endDateTime <= startDateTime) {
+    endDateTime.setUTCDate(endDateTime.getUTCDate() + 1);
   }
 
   const now = referenceDate;
@@ -77,9 +97,9 @@ export const parseExamSchedule = (exam, referenceDate = new Date()) => {
   const isExamExpired = now > endDateTime;
 
   return {
-    datePart,
-    startTimeStr,
-    endTimeStr,
+    datePart: toDateInputValue(startDateTime),
+    startTimeStr: toTimeInputValue(startDateTime),
+    endTimeStr: toTimeInputValue(endDateTime),
     startDateTime,
     endDateTime,
     isRegistrationClosed,

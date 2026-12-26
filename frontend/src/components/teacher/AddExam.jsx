@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import apiClient from "../../api/client";
-import { getMinimumExamDate, isExamDateTooSoon } from "../../utils/dateUtils";
+import { getMinimumExamDate, isExamDateTooSoon, toUtcExamWindow } from "../../utils/dateUtils";
 import { EXAM_MIN_LEAD_TIME_DAYS } from "../../constants/examConstants";
 import { useToast } from "../../context/ToastContext";
 import { Icon } from "../common/Icons";
@@ -140,6 +140,10 @@ export default function AddExam({ onExamCreated }) {
       showWarning(`Exam date must be at least ${EXAM_MIN_LEAD_TIME_DAYS} days from today`);
       return false;
     }
+    if (examData.endTime <= examData.startTime) {
+      showWarning("End Time must be after Start Time");
+      return false;
+    }
     if (examData.durationMinutes <= 0) {
       showWarning("End Time must be after Start Time");
       return false;
@@ -161,8 +165,6 @@ export default function AddExam({ onExamCreated }) {
 
     setLoading(true);
     try {
-      const dateTime = `${examData.startDate}T${examData.startTime}`;
-
       // The teacher identity and the approval status are assigned by the server.
       const payload = {
         exam_name: examData.examName,
@@ -172,9 +174,7 @@ export default function AddExam({ onExamCreated }) {
           subject_name: selectedSubject.subject_name ?? selectedSubject.subjectName,
           subject_code: selectedSubject.subject_code ?? selectedSubject.subjectCode,
         },
-        date: dateTime,
-        start_time: examData.startTime,
-        end_time: examData.endTime,
+        ...toUtcExamWindow(examData),
         duration_minutes: examData.durationMinutes,
         total_marks: examData.totalMarks,
         passing_marks: examData.passingMarks,
@@ -497,6 +497,9 @@ export default function AddExam({ onExamCreated }) {
 
           {/* Time & Duration */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-2xl border border-slate-200">
+            <p className="sm:col-span-3 text-xs text-slate-500">
+              Times are in your time zone ({Intl.DateTimeFormat().resolvedOptions().timeZone}). Students see them in theirs.
+            </p>
             <div>
               <label className="block text-xs font-semibold text-slate-700 uppercase tracking-wider mb-1">
                 Start Time

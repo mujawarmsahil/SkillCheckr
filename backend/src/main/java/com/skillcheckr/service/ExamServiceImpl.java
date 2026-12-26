@@ -57,7 +57,10 @@ public class ExamServiceImpl implements ExamService {
 		// Ownership and lifecycle status are decided by the server, never by the request body.
 		exam.setTeacherId(teacherId);
 		exam.setStatus(ExamConstants.EXAM_STATUS_PENDING);
-		ExamCreationValidator.validateExamForCreation(exam, clock == null ? LocalDate.now() : LocalDate.now(clock));
+		// The client enforces the lead time on the teacher's own calendar. The same moment can fall
+		// one UTC date earlier relative to "today", so allow a day of tolerance here.
+		LocalDate today = clock == null ? LocalDate.now() : LocalDate.now(clock);
+		ExamCreationValidator.validateExamForCreation(exam, today.minusDays(1));
 		return examRepository.saveExam(exam);
 	}
 

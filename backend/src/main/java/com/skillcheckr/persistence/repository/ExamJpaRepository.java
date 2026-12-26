@@ -11,6 +11,14 @@ import com.skillcheckr.persistence.entity.ExamEntity;
 
 public interface ExamJpaRepository extends JpaRepository<ExamEntity, Integer> {
 
+    /**
+     * True once an exam window has closed. Schedules are stored in UTC and sessions run in UTC, so
+     * CURDATE()/CURTIME() are UTC too. An end time at or before the start time belongs to the next day.
+     */
+    String ENDED = "(DATE(exam_date) < CURDATE() - INTERVAL '1' DAY "
+            + "OR (DATE(exam_date) = CURDATE() - INTERVAL '1' DAY AND (end_time > start_time OR end_time < CURTIME())) "
+            + "OR (DATE(exam_date) = CURDATE() AND end_time > start_time AND end_time < CURTIME()))";
+
     List<ExamEntity> findBySubjectIdOrderByExamIdAsc(int subjectId);
 
     List<ExamEntity> findByTeacherIdOrderByExamIdDesc(int teacherId);
@@ -24,7 +32,7 @@ public interface ExamJpaRepository extends JpaRepository<ExamEntity, Integer> {
     int acceptExam(@Param("examId") int examId);
 
     @Modifying
-    @Query(value = "UPDATE exam SET status = 'Completed' WHERE (status = 'Upcoming' OR status = 'Approved') AND (DATE(exam_date) < CURDATE() OR (DATE(exam_date) = CURDATE() AND end_time IS NOT NULL AND end_time < CURTIME()))", nativeQuery = true)
+    @Query(value = "UPDATE exam SET status = 'Completed' WHERE (status = 'Upcoming' OR status = 'Approved') AND " + ENDED + "", nativeQuery = true)
     int syncExamStatuses();
 
     @Modifying
@@ -52,10 +60,10 @@ public interface ExamJpaRepository extends JpaRepository<ExamEntity, Integer> {
     @Query(value = "SELECT COUNT(*) FROM exam WHERE status = 'Pending' OR status IS NULL", nativeQuery = true)
     int countPendingExams();
 
-    @Query(value = "SELECT COUNT(*) FROM exam WHERE (status = 'Upcoming' OR status = 'Approved') AND (DATE(exam_date) > CURDATE() OR (DATE(exam_date) = CURDATE() AND (end_time IS NULL OR end_time >= CURTIME())))", nativeQuery = true)
+    @Query(value = "SELECT COUNT(*) FROM exam WHERE (status = 'Upcoming' OR status = 'Approved') AND NOT " + ENDED + "", nativeQuery = true)
     int countUpcomingExams();
 
-    @Query(value = "SELECT COUNT(*) FROM exam WHERE status = 'Completed' OR (DATE(exam_date) < CURDATE() OR (DATE(exam_date) = CURDATE() AND end_time IS NOT NULL AND end_time < CURTIME()))", nativeQuery = true)
+    @Query(value = "SELECT COUNT(*) FROM exam WHERE status = 'Completed' OR " + ENDED + "", nativeQuery = true)
     int countCompletedExams();
     interface ExamCounts {
         long getTotal();
@@ -66,8 +74,8 @@ public interface ExamJpaRepository extends JpaRepository<ExamEntity, Integer> {
 
     @Query(value = "SELECT COUNT(*) AS total, "
             + "COALESCE(SUM(CASE WHEN status = 'Pending' OR status IS NULL THEN 1 ELSE 0 END), 0) AS pending, "
-            + "COALESCE(SUM(CASE WHEN (status = 'Upcoming' OR status = 'Approved') AND (DATE(exam_date) > CURDATE() OR (DATE(exam_date) = CURDATE() AND (end_time IS NULL OR end_time >= CURTIME()))) THEN 1 ELSE 0 END), 0) AS upcoming, "
-            + "COALESCE(SUM(CASE WHEN status = 'Completed' OR (DATE(exam_date) < CURDATE() OR (DATE(exam_date) = CURDATE() AND end_time IS NOT NULL AND end_time < CURTIME())) THEN 1 ELSE 0 END), 0) AS completed "
+            + "COALESCE(SUM(CASE WHEN (status = 'Upcoming' OR status = 'Approved') AND NOT " + ENDED + " THEN 1 ELSE 0 END), 0) AS upcoming, "
+            + "COALESCE(SUM(CASE WHEN status = 'Completed' OR " + ENDED + " THEN 1 ELSE 0 END), 0) AS completed "
             + "FROM exam", nativeQuery = true)
     ExamCounts countExamStats();
 
@@ -89,8 +97,8 @@ public interface ExamJpaRepository extends JpaRepository<ExamEntity, Integer> {
             + "(SELECT COUNT(*) FROM teacher) AS totalTeachers, "
             + "(SELECT COUNT(*) FROM exam) AS totalExams, "
             + "(SELECT COUNT(*) FROM exam WHERE status = 'Pending' OR status IS NULL) AS pendingExams, "
-            + "(SELECT COUNT(*) FROM exam WHERE (status = 'Upcoming' OR status = 'Approved') AND (DATE(exam_date) > CURDATE() OR (DATE(exam_date) = CURDATE() AND (end_time IS NULL OR end_time >= CURTIME())))) AS upcomingExams, "
-            + "(SELECT COUNT(*) FROM exam WHERE status = 'Completed' OR (DATE(exam_date) < CURDATE() OR (DATE(exam_date) = CURDATE() AND end_time IS NOT NULL AND end_time < CURTIME()))) AS completedExams, "
+            + "(SELECT COUNT(*) FROM exam WHERE (status = 'Upcoming' OR status = 'Approved') AND NOT " + ENDED + ") AS upcomingExams, "
+            + "(SELECT COUNT(*) FROM exam WHERE status = 'Completed' OR " + ENDED + ") AS completedExams, "
             + "(SELECT COUNT(*) FROM request WHERE status = 'Pending' OR status IS NULL) AS pendingRequests, "
             + "(SELECT COUNT(*) FROM subject) AS totalSubjects, "
             + "(SELECT COUNT(*) FROM question) AS totalQuestions, "

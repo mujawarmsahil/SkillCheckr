@@ -21,6 +21,9 @@ public final class ExamStatusProjector {
         try {
             LocalDateTime windowEnd = LocalDateTime.parse(exam.getDate()).toLocalDate()
                     .atTime(exam.getEndTime());
+            if (exam.getStartTime() != null && !exam.getEndTime().isAfter(exam.getStartTime())) {
+                windowEnd = windowEnd.plusDays(1);
+            }
             if (!now.isBefore(windowEnd)) {
                 exam.setStatus(ExamConstants.EXAM_STATUS_COMPLETED);
             }

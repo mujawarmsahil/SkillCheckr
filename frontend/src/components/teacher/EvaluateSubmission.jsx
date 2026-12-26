@@ -6,6 +6,7 @@ import {
 } from "../../api/examApi";
 import { useToast } from "../../context/ToastContext";
 import { Icon } from "../common/Icons";
+import { formatUtcTimestamp } from "../../utils/dateUtils";
 import { RESULT_STATUS, ATTEMPT_STATUS } from "../../constants/resultConstants";
 
 export default function EvaluateSubmission({ examId, onClose }) {
@@ -302,7 +303,7 @@ export default function EvaluateSubmission({ examId, onClose }) {
                             </span>
                           </td>
                           <td className="py-2.5 px-3 text-[11px] text-slate-500">
-                            {s.submittedAt ? String(s.submittedAt).split("T")[0] : "In progress"}
+                            {s.submittedAt ? formatUtcTimestamp(s.submittedAt) : "In progress"}
                           </td>
                           <td className="py-2.5 px-3 text-right">
                             {isInProgress ? (
