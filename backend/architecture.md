@@ -9,7 +9,7 @@ SkillCheckr backend is a modular monolithic Spring Boot REST API.
 | Concern | Implementation |
 | --- | --- |
 | Language | Java 21 |
-| Web framework | Spring MVC with Spring Boot 3.4.4 |
+| Web framework | Spring MVC with Spring Boot 4.2.1 |
 | Persistence | Spring JDBC and explicit SQL through `JdbcTemplate` |
 | Production database | MySQL 8.x |
 | Build | Maven Wrapper |

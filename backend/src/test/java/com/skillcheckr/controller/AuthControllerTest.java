@@ -16,6 +16,7 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.dao.EmptyResultDataAccessException;
 import org.springframework.http.MediaType;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
@@ -29,6 +30,9 @@ import com.skillcheckr.model.User;
 import com.skillcheckr.service.AuthService;
 import com.skillcheckr.model.UserProfileDTO;
 import com.skillcheckr.support.TestAuth;
+
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 @ExtendWith(MockitoExtension.class)
 class AuthControllerTest {
@@ -49,6 +53,10 @@ class AuthControllerTest {
         // The real token service is used so the login response carries a verifiable signature.
         ReflectionTestUtils.setField(authController, "tokenService", TestAuth.tokenService());
         mockMvc = MockMvcBuilders.standaloneSetup(authController)
+                .setMessageConverters(new JacksonJsonHttpMessageConverter(
+                        JsonMapper.builder()
+                                .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
+                                .build()))
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .addInterceptors(TestAuth.authInterceptor())
                 .build();

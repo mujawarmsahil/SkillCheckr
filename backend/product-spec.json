@@ -5,7 +5,7 @@
     "description": "Next-Generation Academic Examination and Dual-Engine Skill Assessment Platform (MCQ & Descriptive Question-Answer)",
     "type": "Fullstack Application",
     "architecture": {
-      "backend": "Spring Boot 3.4.4 (Java 21)",
+      "backend": "Spring Boot 4.2.1 (Java 21)",
       "frontend": "React 19 (Vite, TailwindCSS, React Router v7, Recharts)",
       "database": "MySQL 8.x"
     }

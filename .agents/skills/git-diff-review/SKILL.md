@@ -22,7 +22,7 @@ explicitly authorizes fixes.
 2. `references/report-template.md` before writing the report.
 
 Re-check the actual manifests and scripts. At authoring time this repository is a
-React 19/Vite client and a Spring Boot 3.4.4/Java 21 API with Spring Data JPA plus
+React 19/Vite client and a Spring Boot 4.2.1/Java 21 API with Spring Data JPA plus
 `JdbcTemplate`, custom HMAC bearer authentication, Flyway-owned MySQL schema, H2
 unit tests, and opt-in/Testcontainers MySQL integration tests.
 

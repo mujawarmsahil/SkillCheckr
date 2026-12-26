@@ -39,7 +39,7 @@ backend/
 
 ## Stack and build
 
-- Spring Boot `3.4.4`, Java `21`, Maven Wrapper (`./mvnw`), artifact
+- Spring Boot `4.2.1`, Java `21`, Maven Wrapper (`./mvnw`), artifact
   `skillcheckr-backend`.
 - Dependencies: Spring MVC, Spring Data JPA/Hibernate, Spring Security, Spring
   Validation, Actuator, Flyway (`flyway-core` and `flyway-mysql`), MySQL driver,

@@ -6,10 +6,10 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
+import tools.jackson.databind.json.JsonMapper;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.ObjectMapper;
 import com.skillcheckr.model.Exam;
 import com.skillcheckr.model.QuestionDTO;
 
@@ -29,7 +29,7 @@ class JacksonNumberBindingTest {
 
     @Test
     void theRunningApplicationRefusesToTruncateAFractionalNumberIntoAnInt() {
-        assertThat(objectMapper.getDeserializationConfig()
+        assertThat(objectMapper.deserializationConfig()
                 .isEnabled(DeserializationFeature.ACCEPT_FLOAT_AS_INT))
                 .as("a fractional mark must not be silently truncated to a whole number")
                 .isFalse();
@@ -70,11 +70,12 @@ class JacksonNumberBindingTest {
     void theBuilderUsedBySpringBootAlsoRefusesTheTruncation() {
         // Guards against the property being dropped from application.properties: if the
         // application later builds its mapper some other way, this documents the expectation.
-        ObjectMapper strict = Jackson2ObjectMapperBuilder.json()
-                .featuresToDisable(DeserializationFeature.ACCEPT_FLOAT_AS_INT)
+        JsonMapper strict = JsonMapper.builder()
+                .disable(DeserializationFeature.ACCEPT_FLOAT_AS_INT)
+                .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
                 .build();
 
-        assertThat(strict.getDeserializationConfig()
+        assertThat(strict.deserializationConfig()
                 .isEnabled(DeserializationFeature.ACCEPT_FLOAT_AS_INT)).isFalse();
     }
 }

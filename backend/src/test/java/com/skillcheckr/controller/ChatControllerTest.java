@@ -24,15 +24,14 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.http.converter.ByteArrayHttpMessageConverter;
-import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import tools.jackson.databind.json.JsonMapper;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.http.converter.StringHttpMessageConverter;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.test.web.servlet.request.MockHttpServletRequestBuilder;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
 import com.skillcheckr.exception.BadRequestException;
 import com.skillcheckr.exception.GlobalExceptionHandler;
 import com.skillcheckr.model.ChatContext;
@@ -75,15 +74,16 @@ class ChatControllerTest {
 
     @BeforeEach
     void setUp() {
-        ObjectMapper strictMapper = Jackson2ObjectMapperBuilder.json()
-                .featuresToDisable(DeserializationFeature.ACCEPT_FLOAT_AS_INT)
+        JsonMapper strictMapper = JsonMapper.builder()
+                .disable(DeserializationFeature.ACCEPT_FLOAT_AS_INT)
+                .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
                 .build();
 
         mockMvc = MockMvcBuilders.standaloneSetup(chatController)
                 .setControllerAdvice(new GlobalExceptionHandler())
                 .addInterceptors(TestAuth.authInterceptor())
                 .setMessageConverters(new ByteArrayHttpMessageConverter(), new StringHttpMessageConverter(),
-                        new MappingJackson2HttpMessageConverter(strictMapper))
+                        new JacksonJsonHttpMessageConverter(strictMapper))
                 .build();
     }
 
