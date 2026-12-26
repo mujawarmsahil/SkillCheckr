@@ -82,7 +82,7 @@ Read `frontend/package.json`, `frontend/vite.config.js`,
 `frontend/.env.example`, `frontend/src/main.jsx`, `frontend/architecture.md`,
 the root `package.json`, and `.github/workflows/ci.yml`. Record exact declared
 versions, scripts, Node version, API base URL behavior, test setup, and quality
-gates. Note which checks are feasible locally. CI uses Node.js 22.12.0.
+gates. Note which checks are feasible locally. CI uses Node.js 22.22.2.
 
 Do not treat `frontend/dist/` or `frontend/node_modules/` as source.
 
