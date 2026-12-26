@@ -191,4 +191,14 @@ class AiChatServiceImplTest {
                         "Student"));
         org.mockito.Mockito.verifyNoInteractions(aiChatClient);
     }
+
+    @Test
+    void chat_asksProviderForPlainTextReplies() {
+        org.mockito.ArgumentCaptor<String> systemPrompt = org.mockito.ArgumentCaptor.forClass(String.class);
+        when(aiChatClient.complete(systemPrompt.capture(), anyString())).thenReturn("Open the Available Exams tab.");
+
+        aiChatService.chat(ChatRequest.builder().message("How do I register?").build(), ChatContext.empty(), "Student");
+
+        assertTrue(systemPrompt.getValue().contains("plain text"));
+    }
 }
