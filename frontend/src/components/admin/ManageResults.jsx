@@ -3,6 +3,7 @@ import { getAllResults } from "../../api/resultApi";
 import { RESULT_STATUS } from "../../constants/resultConstants";
 import { useToast } from "../../context/ToastContext";
 import { Icon } from "../common/Icons";
+import { formatUtcTimestamp } from "../../utils/dateUtils";
 
 export default function ManageResults() {
   const [results, setResults] = useState([]);
@@ -243,7 +244,7 @@ export default function ManageResults() {
                 <div className="bg-slate-50 p-3 rounded-xl border border-slate-100">
                   <span className="text-[10px] text-slate-400 font-bold uppercase block">Submitted At</span>
                   <p className="font-bold text-slate-900 mt-0.5">
-                    {selectedResult.submitted_at || selectedResult.submittedAt || "N/A"}
+                    {formatUtcTimestamp(selectedResult.submitted_at || selectedResult.submittedAt || "N/A")}
                   </p>
                 </div>
               </div>

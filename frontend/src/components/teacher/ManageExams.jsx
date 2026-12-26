@@ -3,6 +3,7 @@ import { getAllExams, getTeacherExams, getExamQuestions, deleteExam } from "../.
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { Icon } from "../common/Icons";
+import { parseExamSchedule } from "../../utils/dateUtils";
 import EvaluateSubmission from "./EvaluateSubmission";
 
 export default function ManageExams({ onAddNew }) {
@@ -188,9 +189,9 @@ export default function ManageExams({ onAddNew }) {
                         </span>
                       </td>
                       <td className="py-3 px-4 text-xs text-slate-500">
-                        <div>{exam.date?.split("T")[0] || exam.date}</div>
+                        <div>{parseExamSchedule(exam).datePart}</div>
                         <div className="text-slate-400">
-                          {exam.start_time || exam.startTime} - {exam.end_time || exam.endTime}
+                          {parseExamSchedule(exam).startTimeStr} - {parseExamSchedule(exam).endTimeStr}
                         </div>
                       </td>
                       <td className="py-3 px-4 text-xs font-medium text-slate-600">

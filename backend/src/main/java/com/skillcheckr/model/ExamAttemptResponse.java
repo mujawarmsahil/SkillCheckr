@@ -2,7 +2,7 @@ package com.skillcheckr.model;
 
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -29,15 +29,14 @@ public class ExamAttemptResponse {
     private LocalDateTime startedAt;
 
     /**
-     * Serialized with an explicit offset, for example {@code 2026-09-17T19:00:00+05:30}.
+     * Serialized with an explicit offset, for example {@code 2026-09-17T13:30:00Z}.
      *
      * <p>A bare {@code LocalDateTime} serializes without any zone information, and every browser
      * then reads that wall-clock value as its own local time, so the same attempt would appear to
      * expire at a different absolute instant for each student. Carrying the offset pins it to one
      * instant, which is what the client countdown and the server-side expiry check must agree on.
      *
-     * <p>The zone is the JVM default because that is the zone {@code LocalDateTime.now()} used when
-     * the expiry was computed, so the offset always describes the same instant the server enforces.
+     * <p>The offset is UTC because the application clock that computed the expiry runs in UTC.
      */
     @JsonProperty("expiresAt")
     @JsonFormat(shape = JsonFormat.Shape.STRING)
@@ -56,7 +55,7 @@ public class ExamAttemptResponse {
                 .attemptId(attempt.getAttemptId())
                 .examId(examId)
                 .startedAt(attempt.getStartedAt())
-                .expiresAt(expiresAt == null ? null : expiresAt.atZone(ZoneId.systemDefault()).toOffsetDateTime())
+                .expiresAt(expiresAt == null ? null : expiresAt.atOffset(ZoneOffset.UTC))
                 .status(attempt.getStatus())
                 .build();
     }

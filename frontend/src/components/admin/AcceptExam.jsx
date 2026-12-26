@@ -3,6 +3,7 @@ import { getAllExams, approveExam, rejectExam, cancelExam, deleteExam } from "..
 import { useToast } from "../../context/ToastContext";
 import { Icon } from "../common/Icons";
 import { isExamDateTimePassed } from "../../utils/examUtils";
+import { parseExamSchedule } from "../../utils/dateUtils";
 import QuestionBankViewer from "../common/QuestionBankViewer";
 
 export default function AcceptExam() {
@@ -199,8 +200,8 @@ export default function AcceptExam() {
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-xs text-slate-500">
-                        <div>{exam.date?.split("T")[0] || exam.date}</div>
-                        <div className="text-slate-400">{exam.start_time || exam.startTime} - {exam.end_time || exam.endTime}</div>
+                        <div>{parseExamSchedule(exam).datePart}</div>
+                        <div className="text-slate-400">{parseExamSchedule(exam).startTimeStr} - {parseExamSchedule(exam).endTimeStr}</div>
                       </td>
                       <td className="py-3.5 px-4 text-xs font-medium text-slate-600">
                         {exam.duration_minutes || exam.durationMinutes || 60}m

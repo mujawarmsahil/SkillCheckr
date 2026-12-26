@@ -300,10 +300,7 @@ public class ExamRepositoryImpl implements ExamRepository {
 		String query = "SELECT e.*, s.subject_name, s.subject_code FROM exam e "
 				+ "LEFT JOIN subject s ON e.subject_id = s.subject_id "
 				+ "WHERE (e.status = 'Upcoming' OR e.status = 'Approved') "
-				+ "AND ("
-				+ "  DATE(e.exam_date) > CURDATE() "
-				+ "  OR (DATE(e.exam_date) = CURDATE() AND (e.end_time IS NULL OR e.end_time >= CURTIME()))"
-				+ ") "
+				+ "AND NOT " + ExamJpaRepository.ENDED + " "
 				+ "ORDER BY e.exam_id DESC";
 		return addQuestionCounts(jdbcTemplate.query(query, getExamRowMapper()));
 	}
@@ -315,10 +312,7 @@ public class ExamRepositoryImpl implements ExamRepository {
 				+ "WHERE e.status = 'Completed' "
 				+ "OR ("
 				+ "  (e.status = 'Upcoming' OR e.status = 'Approved') "
-				+ "  AND ("
-				+ "    DATE(e.exam_date) < CURDATE() "
-				+ "    OR (DATE(e.exam_date) = CURDATE() AND e.end_time IS NOT NULL AND e.end_time < CURTIME())"
-				+ "  )"
+				+ "  AND " + ExamJpaRepository.ENDED
 				+ ") "
 				+ "ORDER BY e.exam_id DESC";
 		return addQuestionCounts(jdbcTemplate.query(selectQuery, getExamRowMapper()));

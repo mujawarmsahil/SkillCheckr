@@ -18,7 +18,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import java.time.LocalDateTime;
 import java.time.OffsetDateTime;
-import java.time.ZoneId;
+import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Optional;
@@ -238,7 +238,7 @@ class ExamControllerTest {
         // Jackson always writes the seconds field; OffsetDateTime.toString() would drop it when it
         // is zero, so the expectation is formatted the same way rather than via toString().
         String expected = LocalDateTime.of(2026, 9, 17, 19, 0)
-                .atZone(ZoneId.systemDefault())
+                .atZone(ZoneOffset.UTC)
                 .toOffsetDateTime()
                 .format(DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm:ssXXX"));
 
@@ -264,7 +264,7 @@ class ExamControllerTest {
         // value would be read as reader-local time and would name a different instant.
         OffsetDateTime parsed = OffsetDateTime.parse(serialized);
         assertEquals(
-                expiresAt.atZone(ZoneId.systemDefault()).toOffsetDateTime().toInstant(),
+                expiresAt.atZone(ZoneOffset.UTC).toOffsetDateTime().toInstant(),
                 parsed.toInstant(),
                 "serialized expiresAt must denote the instant the server enforces");
     }

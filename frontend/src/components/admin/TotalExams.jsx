@@ -4,6 +4,7 @@ import apiClient from "../../api/client";
 import { useToast } from "../../context/ToastContext";
 import { Icon } from "../common/Icons";
 import { isExamDateTimePassed } from "../../utils/examUtils";
+import { parseExamSchedule } from "../../utils/dateUtils";
 
 export default function TotalExams() {
   const [upcomingExams, setUpcomingExams] = useState([]);
@@ -215,9 +216,9 @@ export default function TotalExams() {
                     <tr key={exam.exam_id || exam.examId || idx} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-3 px-4 font-mono text-xs text-slate-400">#{exam.exam_id || exam.examId}</td>
                       <td className="py-3 px-4 font-semibold text-slate-900">{exam.exam_name || exam.examName}</td>
-                      <td className="py-3 px-4 text-xs text-slate-600">{exam.date?.split("T")[0] || exam.date}</td>
-                      <td className="py-3 px-4 text-xs text-slate-500">{exam.start_time || exam.startTime || "10:00"}</td>
-                      <td className="py-3 px-4 text-xs text-slate-500">{exam.end_time || exam.endTime || "11:00"}</td>
+                      <td className="py-3 px-4 text-xs text-slate-600">{parseExamSchedule(exam).datePart}</td>
+                      <td className="py-3 px-4 text-xs text-slate-500">{parseExamSchedule(exam).startTimeStr}</td>
+                      <td className="py-3 px-4 text-xs text-slate-500">{parseExamSchedule(exam).endTimeStr}</td>
                       <td className="py-3 px-4">
                         <span
                           className={`text-xs font-bold px-2.5 py-0.5 rounded-full inline-flex items-center gap-1 ${

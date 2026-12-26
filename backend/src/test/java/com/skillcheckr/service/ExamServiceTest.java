@@ -127,7 +127,7 @@ class ExamServiceTest {
     @Test
     void saveExam_rejectsExamDateInsideMinimumLeadTimeWithoutCallingRepository() {
         Exam exam = validExam("Java Programming");
-        exam.setDate(LocalDate.now().plusDays(9) + "T10:00");
+        exam.setDate(LocalDate.now().plusDays(8) + "T10:00");
 
         assertThatThrownBy(() -> examService.saveExam(exam, TEACHER_ID))
                 .isInstanceOf(BadRequestException.class)

@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { Icon } from "../common/Icons";
+import { formatUtcTimestamp } from "../../utils/dateUtils";
 import { getStudentResults } from "../../api/resultApi";
 import { RESULT_STATUS } from "../../constants/resultConstants";
 import { QUESTION_TYPES } from "../../constants/examConstants";
@@ -181,7 +182,7 @@ export default function StudentResults() {
                         </span>
                       </td>
                       <td className="py-3.5 px-4 text-right text-xs text-slate-400">
-                        {String(submittedAt).split("T")[0]}
+                        {formatUtcTimestamp(submittedAt)}
                       </td>
                     </tr>
                   );
