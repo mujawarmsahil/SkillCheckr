@@ -21,9 +21,9 @@ import java.util.Optional;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
@@ -42,13 +42,13 @@ class QuestionControllerTest {
     private static final int TEACHER_ID = 10;
     private static final int OTHER_TEACHER_ID = 11;
 
-    @MockBean
+    @MockitoBean
     private QuestionService questionService;
 
-    @MockBean
+    @MockitoBean
     private ExamService examService;
 
-    @MockBean
+    @MockitoBean
     private com.skillcheckr.service.AuthService authService;
 
     @Autowired

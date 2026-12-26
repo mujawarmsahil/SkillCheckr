@@ -34,7 +34,7 @@ in older skill files. Use the files listed here.
 
 ## Backend
 
-- Spring Boot 3.4.4, Java 21, Maven Wrapper (`./mvnw`).
+- Spring Boot 4.2.1, Java 21, Maven Wrapper (`./mvnw`).
 - Dependencies include Spring MVC, Spring Data JPA, Spring Security, Spring
   Validation, Actuator, Flyway (`flyway-core`, `flyway-mysql`), MySQL driver,
   Lombok, PDFBox, H2 (test), and Testcontainers MySQL (test).

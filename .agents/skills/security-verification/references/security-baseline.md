@@ -7,7 +7,7 @@ configuration, and behavior before relying on any item here.
 ## Stack and layout
 
 - React 19 with Vite 6, axios, and React Router 7.
-- Spring Boot 3.4.4 on Java 21 with Spring MVC, Spring Security, Spring Data JPA,
+- Spring Boot 4.2.1 on Java 21 with Spring MVC, Spring Security, Spring Data JPA,
   `JdbcTemplate`, Validation, Actuator, Flyway, MySQL, and PDFBox.
 - MySQL 8.x at runtime. Unit/context tests use H2 in MySQL mode; MySQL
   integration tests use Flyway plus a disposable database or Testcontainers.

@@ -28,7 +28,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.SpyBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.DynamicPropertyRegistry;
@@ -82,10 +82,10 @@ class AttemptTransactionsMySqlIT {
     @Autowired
     private AttemptExpiryPolicy attemptExpiryPolicy;
 
-    @SpyBean
+    @MockitoSpyBean
     private ExamAttemptRepositoryImpl examAttemptRepository;
 
-    @SpyBean
+    @MockitoSpyBean
     private ExamRepositoryImpl examRepository;
 
     private final AtomicReference<LockGate> activeGate = new AtomicReference<>();

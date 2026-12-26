@@ -38,13 +38,13 @@ import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.test.web.servlet.request.MockMultipartHttpServletRequestBuilder;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 import org.springframework.http.converter.StringHttpMessageConverter;
-import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import tools.jackson.databind.json.JsonMapper;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
 import com.skillcheckr.constant.ExamConstants;
 import com.skillcheckr.exception.AttemptAnswerException;
@@ -107,8 +107,9 @@ class ExamControllerTest {
         // fractional mark is treated. JacksonNumberBindingTest checks the real context.
         // The builder is what Spring Boot itself uses, so the Java time module that
         // LocalDateTime/OffsetDateTime fields need is registered exactly as in the running app.
-        ObjectMapper strictMapper = Jackson2ObjectMapperBuilder.json()
-                .featuresToDisable(DeserializationFeature.ACCEPT_FLOAT_AS_INT)
+        JsonMapper strictMapper = JsonMapper.builder()
+                .disable(DeserializationFeature.ACCEPT_FLOAT_AS_INT)
+                .disable(DeserializationFeature.FAIL_ON_NULL_FOR_PRIMITIVES)
                 .build();
 
         mockMvc = MockMvcBuilders.standaloneSetup(examController)
@@ -117,7 +118,7 @@ class ExamControllerTest {
                 // The string converter stays ahead of Jackson so endpoints that return a bare
                 // String body keep returning plain text rather than a JSON string.
                 .setMessageConverters(new ByteArrayHttpMessageConverter(), new StringHttpMessageConverter(),
-                        new MappingJackson2HttpMessageConverter(strictMapper))
+                        new JacksonJsonHttpMessageConverter(strictMapper))
                 .build();
     }
 

@@ -16,9 +16,9 @@ import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
+import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.http.MediaType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
@@ -35,10 +35,10 @@ class RegistrationRequestControllerTest {
 
     private static final RequestPostProcessor ADMIN = TestAuth.asAdminAccount(30, 1);
 
-    @MockBean
+    @MockitoBean
     private RegistrationRequestService registrationRequestService;
 
-    @MockBean
+    @MockitoBean
     private com.skillcheckr.service.AuthService authService;
 
     @Autowired

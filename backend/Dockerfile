@@ -1,7 +1,7 @@
 # ==============================================================================
 # Multi-stage Dockerfile for SkillCheckr Spring Boot Backend
 # Java: OpenJDK 21 (Eclipse Temurin)
-# Framework: Spring Boot 3.4.4
+# Framework: Spring Boot 4.2.1
 # Target Platform: Render Web Service (Container Runtime)
 # ==============================================================================
 
