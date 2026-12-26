@@ -46,7 +46,7 @@ export function ToastProvider({ children }) {
   return (
     <ToastContext.Provider value={{ addToast, removeToast, showSuccess, showError, showWarning, showInfo }}>
       {children}
-      <div className="fixed bottom-24 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none">
+      <div role="status" className="fixed bottom-24 right-5 z-[70] flex flex-col gap-2 max-w-sm w-full pointer-events-none">
         {toasts.map((toast) => {
           let bgColor = "bg-slate-900 text-white";
           let borderAccent = "border-slate-700";
@@ -74,6 +74,7 @@ export function ToastProvider({ children }) {
               <Icon name={iconName} className="w-5 h-5 shrink-0 mt-0.5" />
               <div className="flex-1 text-sm font-medium leading-5">{toast.message}</div>
               <button
+                aria-label="Dismiss message"
                 onClick={() => removeToast(toast.id)}
                 className="opacity-70 hover:opacity-100 transition-opacity p-0.5"
               >

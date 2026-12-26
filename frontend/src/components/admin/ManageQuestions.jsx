@@ -167,7 +167,7 @@ export default function ManageQuestions() {
         </div>
         <button
           onClick={handleOpenAddModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-700 hover:bg-orange-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
         >
           <Icon name="plus" className="w-4 h-4" />
           Add Question
@@ -178,6 +178,7 @@ export default function ManageQuestions() {
         <div className="flex items-center gap-2 w-full sm:w-auto">
           <label className="text-xs font-bold text-slate-600 whitespace-nowrap">Subject:</label>
           <select
+            aria-label="Filter by subject"
             value={selectedSubject}
             onChange={(e) => setSelectedSubject(e.target.value)}
             className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-orange-500 focus:bg-white"
@@ -216,7 +217,7 @@ export default function ManageQuestions() {
         <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 space-y-3">
           <Icon name="help-circle" className="w-10 h-10 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-700">No questions found</h3>
-          <p className="text-xs text-slate-400">Click "Add New Question" to insert test items into the repository.</p>
+          <p className="text-xs text-slate-500">Click "Add New Question" to insert test items into the repository.</p>
         </div>
       ) : (
         <div className="space-y-3">
@@ -233,7 +234,7 @@ export default function ManageQuestions() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex items-center gap-2 flex-wrap">
-                      <span className="text-[11px] font-mono font-bold text-slate-400 bg-slate-100 px-2 py-0.5 rounded-md">
+                      <span className="text-[11px] font-mono font-bold text-slate-600 bg-slate-100 px-2 py-0.5 rounded-md">
                         #{qId}
                       </span>
                       <span className="text-[11px] font-bold text-orange-700 bg-orange-50 px-2.5 py-0.5 rounded-full border border-orange-100">
@@ -243,22 +244,22 @@ export default function ManageQuestions() {
                         {isMcq ? "MCQ" : "Subjective"}
                       </span>
                     </div>
-                    <h4 className="text-sm font-bold text-slate-900 leading-snug pt-1">
+                    <h3 className="text-sm font-bold text-slate-900 leading-snug pt-1">
                       {q.question}
-                    </h4>
+                    </h3>
                   </div>
 
                   <div className="flex items-center gap-1 shrink-0">
                     <button
                       onClick={() => handleOpenEditModal(q)}
-                      className="p-2 text-slate-400 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
+                      className="p-2 text-slate-500 hover:text-orange-600 hover:bg-orange-50 rounded-xl transition-colors"
                       title="Edit question"
                     >
                       <Icon name="edit" className="w-4 h-4" />
                     </button>
                     <button
                       onClick={() => handleDeleteQuestion(qId)}
-                      className="p-2 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
+                      className="p-2 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors"
                       title="Delete question"
                     >
                       <Icon name="trash" className="w-4 h-4" />
@@ -297,7 +298,7 @@ export default function ManageQuestions() {
                 ) : (
                   q.sampleAnswer && (
                     <div className="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-700 space-y-1">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Sample Answer / Evaluation Rubric:</span>
+                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Sample Answer / Evaluation Rubric:</span>
                       <p className="font-medium text-slate-800">{q.sampleAnswer}</p>
                     </div>
                   )
@@ -317,8 +318,9 @@ export default function ManageQuestions() {
                 {editingQuestion ? "Edit Question" : "Add Question to Bank"}
               </h3>
               <button
+                aria-label="Close"
                 onClick={() => setModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200 transition-colors"
+                className="text-slate-500 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200 transition-colors"
               >
                 <Icon name="x" className="w-4 h-4" />
               </button>
@@ -332,6 +334,7 @@ export default function ManageQuestions() {
                   </label>
                   <select
                     required
+                    aria-label="Subject"
                     value={formData.subjectId}
                     onChange={(e) => setFormData({ ...formData, subjectId: e.target.value })}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-orange-500 focus:bg-white"
@@ -348,6 +351,7 @@ export default function ManageQuestions() {
                 <div>
                   <label className="block text-xs font-bold text-slate-700 mb-1">Question Type</label>
                   <select
+                    aria-label="Question type"
                     value={formData.questionType}
                     onChange={(e) => setFormData({ ...formData, questionType: e.target.value })}
                     className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-xs font-medium text-slate-700 outline-none focus:border-orange-500 focus:bg-white"
@@ -457,7 +461,7 @@ export default function ManageQuestions() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5"
+                  className="px-4 py-2 bg-orange-700 hover:bg-orange-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5"
                 >
                   {submitting ? "Saving..." : editingQuestion ? "Update Question" : "Save Question"}
                 </button>

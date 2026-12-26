@@ -158,10 +158,10 @@ export default function TakeExam() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4">
+      <main className="min-h-screen bg-slate-950 flex flex-col items-center justify-center p-4">
         <div className="w-12 h-12 border-3 border-orange-500 border-t-transparent rounded-full animate-spin mb-4"></div>
         <p className="text-sm font-bold text-slate-200">Loading exam...</p>
-      </div>
+      </main>
     );
   }
 
@@ -170,7 +170,7 @@ export default function TakeExam() {
     const isNotStarted = accessBlocked.reason === "NOT_STARTED";
 
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 select-none">
+      <main className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 select-none">
         <div className="w-full max-w-lg bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
           <div
             className={`p-8 text-center ${
@@ -180,13 +180,13 @@ export default function TakeExam() {
             <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3">
               <Icon name={isNotRegistered ? "lock" : isNotStarted ? "clock" : "alert-triangle"} className="w-8 h-8 text-white" />
             </div>
-            <h2 className="text-2xl font-black">
+            <h1 className="text-2xl font-black">
               {isNotRegistered
                 ? "Registration Required"
                 : isNotStarted
                 ? "Exam Not Started"
                 : "Exam Window Closed"}
-            </h2>
+            </h1>
             <p className="text-xs text-white/90 mt-1">
               {exam?.exam_name || `Exam #${examId}`} • {exam?.subject?.subject_name || "General"}
             </p>
@@ -228,7 +228,7 @@ export default function TakeExam() {
                       setIsRegistering(false);
                     }
                   }}
-                  className="w-full py-3 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 disabled:opacity-60 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
+                  className="w-full py-3 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 disabled:opacity-60 text-white font-bold rounded-xl shadow-md transition-all flex items-center justify-center gap-2"
                 >
                   <Icon name="check-circle" className="w-4 h-4" />
                   <span>{isRegistering ? "Registering..." : "Register & Start Exam →"}</span>
@@ -245,7 +245,7 @@ export default function TakeExam() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -268,17 +268,17 @@ export default function TakeExam() {
       resultData.answer_key_released ?? resultData.answerKeyReleased;
 
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 select-none">
+      <main className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4 sm:p-6 select-none">
         <div className="w-full max-w-2xl bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200">
           <div
             className={`p-8 text-center ${
-              isPass ? "bg-emerald-600 text-white" : isFail ? "bg-rose-600 text-white" : "bg-slate-900 text-white"
+              isPass ? "bg-emerald-700 text-white" : isFail ? "bg-rose-700 text-white" : "bg-slate-900 text-white"
             }`}
           >
             <div className="w-16 h-16 rounded-full bg-white/20 backdrop-blur-md flex items-center justify-center mx-auto mb-3">
               <Icon name={isPass ? "check-circle" : isFail ? "x-circle" : "award"} className="w-8 h-8 text-white" />
             </div>
-            <h2 className="text-2xl font-black">
+            <h1 className="text-2xl font-black">
               {alreadySubmitted
                 ? "Exam Already Submitted"
                 : isPass
@@ -286,7 +286,7 @@ export default function TakeExam() {
                 : isFail
                 ? "Exam Not Passed"
                 : "Exam Submitted"}
-            </h2>
+            </h1>
             <p className="text-xs text-white/90 mt-1">
               {examName} • {subjectName}
             </p>
@@ -323,20 +323,20 @@ export default function TakeExam() {
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                 <span className="text-xs text-slate-500 font-semibold uppercase">Score</span>
                 <p className="text-2xl font-extrabold text-slate-900 mt-1">
-                  {marksObtained ?? "-"} <span className="text-xs font-normal text-slate-400">/ {totalMarks ?? "-"}</span>
+                  {marksObtained ?? "-"} <span className="text-xs font-normal text-slate-500">/ {totalMarks ?? "-"}</span>
                 </p>
               </div>
 
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                 <span className="text-xs text-slate-500 font-semibold uppercase">Percentage</span>
-                <p className={`text-2xl font-extrabold mt-1 ${isPass ? "text-orange-600" : "text-slate-700"}`}>
+                <p className={`text-2xl font-extrabold mt-1 ${isPass ? "text-orange-700" : "text-slate-700"}`}>
                   {percentage ?? "-"}{percentage !== undefined && "%"}
                 </p>
               </div>
 
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                 <span className="text-xs text-slate-500 font-semibold uppercase">Outcome</span>
-                <p className={`text-base font-bold mt-2 ${isPass ? "text-emerald-600" : isFail ? "text-rose-600" : "text-amber-600"}`}>
+                <p className={`text-base font-bold mt-2 ${isPass ? "text-emerald-700" : isFail ? "text-rose-700" : "text-amber-700"}`}>
                   {resultData.status || "Submitted"}
                 </p>
               </div>
@@ -408,7 +408,7 @@ export default function TakeExam() {
             </div>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -416,13 +416,13 @@ export default function TakeExam() {
   // could not be prepared. Offer a retry instead of rendering an empty question paper.
   if (!attemptSession) {
     return (
-      <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4">
+      <main className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center p-4">
         <div className="w-full max-w-md bg-white text-slate-900 rounded-3xl shadow-2xl overflow-hidden border border-slate-200 text-center">
-          <div className="p-8 bg-rose-600 text-white">
+          <div className="p-8 bg-rose-700 text-white">
             <div className="w-16 h-16 rounded-full bg-white/20 flex items-center justify-center mx-auto mb-3">
               <Icon name="alert-triangle" className="w-8 h-8" />
             </div>
-            <h2 className="text-2xl font-black">Exam Unavailable</h2>
+            <h1 className="text-2xl font-black">Exam Unavailable</h1>
             <p className="text-xs text-white/90 mt-1">
               {exam?.exam_name || `Exam #${examId}`}
             </p>
@@ -448,7 +448,7 @@ export default function TakeExam() {
             </button>
           </div>
         </div>
-      </div>
+      </main>
     );
   }
 
@@ -493,7 +493,7 @@ export default function TakeExam() {
 
           <button
             onClick={() => setShowSubmitModal(true)}
-            className="py-2.5 px-4 sm:px-5 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs sm:text-sm font-black rounded-xl shadow-lg transition-all"
+            className="py-2.5 px-4 sm:px-5 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-xs sm:text-sm font-black rounded-xl shadow-lg transition-all"
           >
             Finish &amp; Submit
           </button>
@@ -505,7 +505,7 @@ export default function TakeExam() {
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-4 border-b border-slate-800">
               <div className="flex items-center gap-3">
-                <span className="text-xs font-black px-3 py-1.5 rounded-xl bg-orange-500 text-white shadow-sm">
+                <span className="text-xs font-black px-3 py-1.5 rounded-xl bg-orange-700 text-white shadow-sm">
                   Question {currentIndex + 1}
                 </span>
                 <span className="text-xs font-semibold text-slate-400">of {questions.length}</span>
@@ -561,7 +561,7 @@ export default function TakeExam() {
                         <div
                           className={`w-7 h-7 rounded-xl font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 border ${
                             isSelected
-                              ? "bg-orange-500 border-orange-400 text-white"
+                              ? "bg-orange-700 border-orange-400 text-white"
                               : "bg-slate-800 border-slate-700 text-slate-400"
                           }`}
                         >
@@ -606,14 +606,14 @@ export default function TakeExam() {
             {currentIndex < questions.length - 1 ? (
               <button
                 onClick={() => setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
-                className="py-2.5 px-6 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white text-xs sm:text-sm font-bold rounded-xl shadow transition-all"
+                className="py-2.5 px-6 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 text-white text-xs sm:text-sm font-bold rounded-xl shadow transition-all"
               >
                 Next Question →
               </button>
             ) : (
               <button
                 onClick={() => setShowSubmitModal(true)}
-                className="py-2.5 px-6 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white text-xs sm:text-sm font-black rounded-xl shadow-lg transition-all"
+                className="py-2.5 px-6 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white text-xs sm:text-sm font-black rounded-xl shadow-lg transition-all"
               >
                 Submit Exam ✓
               </button>
@@ -636,7 +636,7 @@ export default function TakeExam() {
 
                 let colorClasses = "bg-slate-800 text-slate-400 border-slate-700";
                 if (isCurrent) {
-                  colorClasses = "bg-orange-500 text-white border-orange-400 ring-2 ring-orange-500/40 font-black";
+                  colorClasses = "bg-orange-700 text-white border-orange-400 ring-2 ring-orange-500/40 font-black";
                 } else if (isFlagged) {
                   colorClasses = "bg-amber-500/20 text-amber-300 border-amber-500 font-bold";
                 } else if (isAnswered) {
@@ -689,13 +689,13 @@ export default function TakeExam() {
 
       {showSubmitModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
-          <div className="bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6 text-center">
+          <div role="dialog" aria-modal="true" aria-label="Submit exam" className="bg-slate-900 border border-slate-700 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl space-y-6 text-center">
             <div className="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 mx-auto flex items-center justify-center">
               <Icon name="check-circle" className="w-8 h-8" />
             </div>
 
             <div>
-              <h3 className="text-xl font-black text-white">Submit Exam?</h3>
+              <h2 className="text-xl font-black text-white">Submit Exam?</h2>
               <p className="text-sm text-slate-300 mt-2 leading-relaxed">
                 You have answered <strong className="text-white font-bold">{answeredCount}</strong> of{" "}
                 <strong className="text-white font-bold">{questions.length}</strong> questions. You cannot change your answers after submitting.
@@ -715,7 +715,7 @@ export default function TakeExam() {
                 type="button"
                 onClick={() => submitExam()}
                 disabled={isSubmitting}
-                className="flex-1 py-3 bg-emerald-600 hover:bg-emerald-500 active:bg-emerald-700 text-white font-bold rounded-xl text-sm transition-all shadow-lg flex items-center justify-center gap-2"
+                className="flex-1 py-3 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-bold rounded-xl text-sm transition-all shadow-lg flex items-center justify-center gap-2"
               >
                 {isSubmitting ? "Submitting..." : "Yes, Submit"}
               </button>

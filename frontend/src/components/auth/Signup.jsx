@@ -152,7 +152,7 @@ export default function Signup({ onSignupSuccess }) {
               onClick={() => setFormData((prev) => ({ ...prev, requested_role: roleOption }))}
               className={`py-2 px-3 rounded-xl border text-sm font-medium transition-all flex items-center justify-center gap-2 ${
                 formData.requested_role === roleOption
-                  ? "bg-orange-50 border-orange-500 text-orange-600 shadow-sm"
+                  ? "bg-orange-50 border-orange-500 text-orange-700 shadow-sm"
                   : "bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100"
               }`}
             >
@@ -199,7 +199,8 @@ export default function Signup({ onSignupSuccess }) {
             <button
               type="button"
               onClick={() => setShowPassword(!showPassword)}
-              className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-slate-600"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-600"
             >
               <Icon name={showPassword ? "eye-off" : "eye"} className="w-4 h-4" />
             </button>
@@ -211,7 +212,7 @@ export default function Signup({ onSignupSuccess }) {
       <button
         type="submit"
         disabled={loading}
-        className="w-full mt-2 py-3 px-4 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
+        className="w-full mt-2 py-3 px-4 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed"
       >
         {loading ? (
           <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>

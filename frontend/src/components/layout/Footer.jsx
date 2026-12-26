@@ -11,7 +11,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
           <div className="space-y-4">
             <Link to="/" className="inline-block">
-              <img src={Logo} alt="SkillCheckr" className="h-11 w-auto object-contain" />
+              <img src={Logo} alt="SkillCheckr" width={192} height={192} className="h-11 w-auto object-contain" />
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed">
               MCQ and written-answer exams for students, teachers, and institutions.
@@ -72,14 +72,14 @@ export default function Footer() {
             </p>
             <Link
               to="/contact"
-              className="inline-block py-2.5 px-5 bg-slate-800 hover:bg-orange-600 text-white text-xs font-bold rounded-xl transition-all shadow-sm"
+              className="inline-block py-2.5 px-5 bg-slate-800 hover:bg-orange-700 text-white text-xs font-bold rounded-xl transition-all shadow-sm"
             >
               Get in Touch
             </Link>
           </div>
         </div>
 
-        <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-500">
+        <div className="mt-14 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs text-slate-400">
           <p>© {currentYear} SkillCheckr. All rights reserved.</p>
           <div className="flex gap-6">
             <span>Privacy Policy</span>

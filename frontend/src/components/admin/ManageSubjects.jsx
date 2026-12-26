@@ -114,7 +114,7 @@ export default function ManageSubjects() {
         </div>
         <button
           onClick={handleOpenAddModal}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
+          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-orange-700 hover:bg-orange-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all"
         >
           <Icon name="plus" className="w-4 h-4" />
           Add New Subject
@@ -146,7 +146,7 @@ export default function ManageSubjects() {
         <div className="text-center py-12 bg-white rounded-2xl border border-slate-200 p-8 space-y-3">
           <Icon name="book" className="w-10 h-10 text-slate-300 mx-auto" />
           <h3 className="text-base font-bold text-slate-700">No subjects found</h3>
-          <p className="text-xs text-slate-400">Use "Add New Subject" to create one.</p>
+          <p className="text-xs text-slate-500">Use "Add New Subject" to create one.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -165,7 +165,7 @@ export default function ManageSubjects() {
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div>
-                      <span className="text-[11px] font-mono font-bold text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-100">
+                      <span className="text-[11px] font-mono font-bold text-orange-700 bg-orange-50 px-2 py-0.5 rounded-md border border-orange-100">
                         {code}
                       </span>
                       <h3 className="text-base font-bold text-slate-900 mt-2">{name}</h3>
@@ -173,14 +173,14 @@ export default function ManageSubjects() {
                     <div className="flex items-center gap-1">
                       <button
                         onClick={() => handleOpenEditModal(sub)}
-                        className="p-1.5 text-slate-400 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-colors"
+                        className="p-1.5 text-slate-500 hover:text-orange-600 hover:bg-orange-50 rounded-lg transition-colors"
                         title="Edit subject"
                       >
                         <Icon name="edit" className="w-4 h-4" />
                       </button>
                       <button
                         onClick={() => handleDeleteSubject(sub)}
-                        className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                        className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                         title="Delete subject"
                       >
                         <Icon name="trash" className="w-4 h-4" />
@@ -190,19 +190,19 @@ export default function ManageSubjects() {
 
                   <div className="grid grid-cols-2 gap-2 mt-4 pt-4 border-t border-slate-100 text-xs">
                     <div className="bg-slate-50 p-2.5 rounded-xl">
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Questions</span>
+                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Questions</span>
                       <span className="text-sm font-black text-slate-800">{qCount}</span>
                     </div>
                     <div className="bg-slate-50 p-2.5 rounded-xl">
-                      <span className="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Exams</span>
+                      <span className="text-[10px] text-slate-500 font-bold uppercase tracking-wider block">Exams</span>
                       <span className="text-sm font-black text-slate-800">{eCount}</span>
                     </div>
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 flex items-center justify-between text-[11px] text-slate-400">
+                <div className="mt-4 pt-3 flex items-center justify-between text-[11px] text-slate-500">
                   <span>ID: #{id}</span>
-                  <span className="text-emerald-600 font-semibold flex items-center gap-1">
+                  <span className="text-emerald-700 font-semibold flex items-center gap-1">
                     <Icon name="check-circle" className="w-3 h-3" /> Active
                   </span>
                 </div>
@@ -221,8 +221,9 @@ export default function ManageSubjects() {
                 {editingSubject ? "Edit Subject" : "Add Subject"}
               </h3>
               <button
+                aria-label="Close"
                 onClick={() => setModalOpen(false)}
-                className="text-slate-400 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200 transition-colors"
+                className="text-slate-500 hover:text-slate-600 p-1 rounded-lg hover:bg-slate-200 transition-colors"
               >
                 <Icon name="x" className="w-4 h-4" />
               </button>
@@ -267,7 +268,7 @@ export default function ManageSubjects() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 bg-orange-600 hover:bg-orange-700 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5"
+                  className="px-4 py-2 bg-orange-700 hover:bg-orange-800 text-white text-xs font-bold rounded-xl shadow-sm transition-all flex items-center gap-1.5"
                 >
                   {submitting ? "Saving..." : editingSubject ? "Update Subject" : "Create Subject"}
                 </button>

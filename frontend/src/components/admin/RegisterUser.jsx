@@ -237,7 +237,7 @@ export default function RegisterUser() {
                 onClick={() => setFilterArchiveStatus(tab.id)}
                 className={`px-3 py-1.5 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                   filterArchiveStatus === tab.id
-                    ? "bg-orange-500 text-white shadow-sm"
+                    ? "bg-orange-700 text-white shadow-sm"
                     : "bg-slate-100 text-slate-600 hover:bg-slate-200"
                 }`}
               >
@@ -259,7 +259,7 @@ export default function RegisterUser() {
             <>
               <Icon name="check-circle" className="w-10 h-10 text-emerald-500 mx-auto" />
               <h3 className="text-base font-bold text-slate-700">No pending registration requests</h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 All student and teacher registration requests have been reviewed and moved to the archive.
               </p>
             </>
@@ -267,7 +267,7 @@ export default function RegisterUser() {
             <>
               <Icon name="archive" className="w-10 h-10 text-slate-300 mx-auto" />
               <h3 className="text-base font-bold text-slate-700">No archived requests found</h3>
-              <p className="text-xs text-slate-400">
+              <p className="text-xs text-slate-500">
                 Approved and rejected requests will be archived here for historical tracking.
               </p>
             </>
@@ -298,11 +298,11 @@ export default function RegisterUser() {
                     <tr key={reqId} className="hover:bg-slate-50/70 transition-colors">
                       <td className="py-3.5 px-4">
                         <div className="font-semibold text-slate-900">{req.name}</div>
-                        <div className="text-xs text-slate-400">@{req.username}</div>
+                        <div className="text-xs text-slate-500">@{req.username}</div>
                       </td>
                       <td className="py-3.5 px-4 text-xs text-slate-600">
                         <div>{req.email}</div>
-                        <div className="text-slate-400">{req.contact || "N/A"}</div>
+                        <div className="text-slate-500">{req.contact || "N/A"}</div>
                       </td>
                       <td className="py-3.5 px-4">
                         <span
@@ -335,7 +335,7 @@ export default function RegisterUser() {
                             <>
                               <button
                                 onClick={() => handleApprove(req, role)}
-                                className="py-1.5 px-3 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1"
+                                className="py-1.5 px-3 bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold rounded-lg shadow-sm transition-all flex items-center gap-1"
                                 title="Approve request"
                               >
                                 <Icon name="check" className="w-3.5 h-3.5" />
@@ -370,7 +370,7 @@ export default function RegisterUser() {
 
                               <button
                                 onClick={() => handleDeletePermanently(reqId)}
-                                className="p-1.5 text-slate-400 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
+                                className="p-1.5 text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg transition-colors"
                                 title="Delete permanently"
                               >
                                 <Icon name="trash" className="w-4 h-4" />

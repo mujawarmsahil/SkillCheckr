@@ -28,6 +28,8 @@ export default function Navbar() {
           <img
             src={Logo}
             alt="SkillCheckr"
+            width={250}
+            height={54}
             className="h-14 sm:h-16 md:h-18 w-auto object-contain transition-transform group-hover:scale-105"
           />
         </Link>
@@ -40,7 +42,7 @@ export default function Navbar() {
               className={({ isActive }) =>
                 `text-base sm:text-lg font-semibold transition-all relative inline-flex items-center py-2 ${
                   isActive
-                    ? "text-orange-600 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500 after:rounded-full"
+                    ? "text-orange-700 after:absolute after:bottom-0 after:left-0 after:right-0 after:h-0.5 after:bg-orange-500 after:rounded-full"
                     : "text-slate-600 hover:text-slate-900"
                 }`
               }
@@ -55,7 +57,7 @@ export default function Navbar() {
             <>
               <Link
                 to={`/dashboard/${(role || "student").toLowerCase()}`}
-                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-orange-50 hover:bg-orange-100 text-orange-600 border border-orange-200 rounded-2xl text-sm sm:text-base font-bold transition-all shadow-sm"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3 bg-orange-50 hover:bg-orange-100 text-orange-700 border border-orange-200 rounded-2xl text-sm sm:text-base font-bold transition-all shadow-sm"
               >
                 {user?.profileImage ? (
                   <img
@@ -80,7 +82,7 @@ export default function Navbar() {
           ) : (
             <Link
               to="/authentication"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white rounded-2xl text-base font-bold shadow-md hover:shadow-lg transition-all"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 text-white rounded-2xl text-base font-bold shadow-md hover:shadow-lg transition-all"
             >
               Sign In
             </Link>
@@ -107,7 +109,7 @@ export default function Navbar() {
               onClick={() => setMobileMenuOpen(false)}
               className={({ isActive }) =>
                 `block px-4 py-3 rounded-xl text-lg font-semibold ${
-                  isActive ? "bg-orange-50 text-orange-600" : "text-slate-700 hover:bg-slate-50"
+                  isActive ? "bg-orange-50 text-orange-700" : "text-slate-700 hover:bg-slate-50"
                 }`
               }
             >
@@ -120,7 +122,7 @@ export default function Navbar() {
                 <Link
                   to={`/dashboard/${(role || "student").toLowerCase()}`}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="w-full text-center px-4 py-3.5 bg-orange-500 text-white font-bold rounded-2xl shadow-sm text-base"
+                  className="w-full text-center px-4 py-3.5 bg-orange-700 text-white font-bold rounded-2xl shadow-sm text-base"
                 >
                   Dashboard ({role})
                 </Link>
@@ -138,7 +140,7 @@ export default function Navbar() {
               <Link
                 to="/authentication"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block w-full text-center px-4 py-3.5 bg-orange-500 hover:bg-orange-600 text-white font-bold rounded-2xl shadow-sm text-base"
+                className="block w-full text-center px-4 py-3.5 bg-orange-700 hover:bg-orange-800 text-white font-bold rounded-2xl shadow-sm text-base"
               >
                 Sign In
               </Link>

@@ -125,13 +125,13 @@ export default function AdminOverview({ setActiveTab }) {
   const getColorClasses = (color) => {
     switch (color) {
       case "orange":
-        return { bg: "bg-orange-50", text: "text-orange-600", border: "hover:border-orange-300" };
+        return { bg: "bg-orange-50", text: "text-orange-700", border: "hover:border-orange-300" };
       case "blue":
         return { bg: "bg-blue-50", text: "text-blue-600", border: "hover:border-blue-300" };
       case "amber":
-        return { bg: "bg-amber-50", text: "text-amber-600", border: "hover:border-amber-300" };
+        return { bg: "bg-amber-50", text: "text-amber-700", border: "hover:border-amber-300" };
       case "emerald":
-        return { bg: "bg-emerald-50", text: "text-emerald-600", border: "hover:border-emerald-300" };
+        return { bg: "bg-emerald-50", text: "text-emerald-700", border: "hover:border-emerald-300" };
       case "indigo":
         return { bg: "bg-indigo-50", text: "text-indigo-600", border: "hover:border-indigo-300" };
       case "purple":
@@ -148,10 +148,10 @@ export default function AdminOverview({ setActiveTab }) {
   return (
     <div className="space-y-6">
       <div className="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-4">
-        <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2">
+        <h2 className="text-sm font-bold text-slate-800 flex items-center gap-2">
           <Icon name="grid" className="w-4 h-4 text-orange-500" />
           Quick Actions
-        </h3>
+        </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
           {[
             { label: "User Directory", tab: "USERS", icon: "users" },
@@ -201,7 +201,7 @@ export default function AdminOverview({ setActiveTab }) {
                     <p className="text-3xl font-black text-slate-900 tracking-tight">
                       {card.value}
                     </p>
-                    <p className="text-[11px] text-slate-400">{card.desc}</p>
+                    <p className="text-[11px] text-slate-500">{card.desc}</p>
                   </div>
                   <div
                     className={`w-12 h-12 rounded-2xl ${styles.bg} ${styles.text} flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform`}
@@ -210,7 +210,7 @@ export default function AdminOverview({ setActiveTab }) {
                   </div>
                 </div>
 
-                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 group-hover:text-orange-600 font-semibold transition-colors">
+                <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500 group-hover:text-orange-700 font-semibold transition-colors">
                   <span>Manage {card.label.split(" ")[0]}</span>
                   <Icon name="chevron-right" className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
                 </div>

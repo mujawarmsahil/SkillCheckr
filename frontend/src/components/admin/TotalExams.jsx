@@ -76,12 +76,12 @@ export default function TotalExams() {
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
         <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 min-h-[120px]">
-          <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center shrink-0">
+          <div className="w-12 h-12 rounded-xl bg-orange-50 text-orange-700 flex items-center justify-center shrink-0">
             <Icon name="clock" className="w-6 h-6" />
           </div>
           <div>
             <span className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Upcoming Exams</span>
-            <p className="text-2xl font-black text-orange-600 mt-0.5">{upcomingExams.length}</p>
+            <p className="text-2xl font-black text-orange-700 mt-0.5">{upcomingExams.length}</p>
           </div>
         </div>
 
@@ -97,16 +97,17 @@ export default function TotalExams() {
 
         <div className="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm flex items-center min-h-[120px]">
           {totalExams === 0 ? (
-            <div className="w-full flex flex-col items-center justify-center text-slate-400 py-2">
+            <div className="w-full flex flex-col items-center justify-center text-slate-500 py-2">
               <Icon name="chart" className="w-6 h-6 mb-1 text-slate-300" />
               <span className="text-xs font-medium">No exam data available</span>
             </div>
           ) : (
             <div className="w-full flex items-center justify-between gap-3">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 relative">
+              <div aria-hidden="true" className="w-24 h-24 sm:w-28 sm:h-28 shrink-0 relative">
                 <ResponsiveContainer width="100%" height="100%">
                   <PieChart margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
                     <Pie
+                      rootTabIndex={-1}
                       data={chartData}
                       cx="50%"
                       cy="50%"
@@ -139,7 +140,7 @@ export default function TotalExams() {
 
               <div className="flex flex-col justify-center gap-1.5 flex-1 min-w-0">
                 <div className="flex items-center justify-between pb-1 border-b border-slate-100">
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Breakdown</span>
+                  <span className="text-[10px] font-bold text-slate-500 uppercase tracking-wider">Breakdown</span>
                   <span className="text-[11px] font-bold text-slate-700">{totalExams} Total</span>
                 </div>
                 {chartData.map((item, idx) => {
@@ -152,7 +153,7 @@ export default function TotalExams() {
                       </div>
                       <div className="flex items-center gap-1 pl-1 shrink-0">
                         <span className="font-bold text-slate-900">{item.value}</span>
-                        <span className="text-[10px] text-slate-400 font-medium">({pct}%)</span>
+                        <span className="text-[10px] text-slate-500 font-medium">({pct}%)</span>
                       </div>
                     </div>
                   );
@@ -169,7 +170,7 @@ export default function TotalExams() {
             <button
               onClick={() => setActiveView("UPCOMING")}
               className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-                activeView === "UPCOMING" ? "bg-white text-orange-600 shadow-sm" : "text-slate-500 hover:text-slate-800"
+                activeView === "UPCOMING" ? "bg-white text-orange-700 shadow-sm" : "text-slate-600 hover:text-slate-800"
               }`}
             >
               Upcoming ({upcomingExams.length})
@@ -177,7 +178,7 @@ export default function TotalExams() {
             <button
               onClick={() => setActiveView("COMPLETED")}
               className={`px-4 py-2 text-xs font-bold rounded-lg transition-all ${
-                activeView === "COMPLETED" ? "bg-white text-orange-600 shadow-sm" : "text-slate-500 hover:text-slate-800"
+                activeView === "COMPLETED" ? "bg-white text-orange-700 shadow-sm" : "text-slate-600 hover:text-slate-800"
               }`}
             >
               Completed ({completedExams.length})
@@ -214,7 +215,7 @@ export default function TotalExams() {
 
                   return (
                     <tr key={exam.exam_id || exam.examId || idx} className="hover:bg-slate-50/70 transition-colors">
-                      <td className="py-3 px-4 font-mono text-xs text-slate-400">#{exam.exam_id || exam.examId}</td>
+                      <td className="py-3 px-4 font-mono text-xs text-slate-500">#{exam.exam_id || exam.examId}</td>
                       <td className="py-3 px-4 font-semibold text-slate-900">{exam.exam_name || exam.examName}</td>
                       <td className="py-3 px-4 text-xs text-slate-600">{parseExamSchedule(exam).datePart}</td>
                       <td className="py-3 px-4 text-xs text-slate-500">{parseExamSchedule(exam).startTimeStr}</td>

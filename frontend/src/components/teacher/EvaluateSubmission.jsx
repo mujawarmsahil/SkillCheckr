@@ -104,8 +104,9 @@ export default function EvaluateSubmission({ examId, onClose }) {
             </p>
           </div>
           <button
+            aria-label="Close"
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-slate-700 rounded-lg"
+            className="p-1.5 text-slate-500 hover:text-slate-700 rounded-lg"
           >
             <Icon name="x" className="w-5 h-5" />
           </button>
@@ -118,14 +119,14 @@ export default function EvaluateSubmission({ examId, onClose }) {
                 <span className="font-bold text-slate-800">
                   {selectedAttempt.submission.studentName || `Student #${selectedAttempt.submission.studentId}`}
                 </span>
-                <span className="text-slate-400"> • </span>
+                <span className="text-slate-500"> • </span>
                 Attempt #{selectedAttempt.attemptId}
-                <span className="text-slate-400"> • </span>
+                <span className="text-slate-500"> • </span>
                 {selectedAttempt.submission.marksObtained} / {selectedAttempt.submission.totalMarks}
               </div>
               <button
                 onClick={() => setSelectedAttempt(null)}
-                className="text-xs font-semibold text-orange-600 hover:text-orange-700"
+                className="text-xs font-semibold text-orange-700 hover:text-orange-700"
               >
                 ← All submissions
               </button>
@@ -154,7 +155,7 @@ export default function EvaluateSubmission({ examId, onClose }) {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <p className="text-sm font-semibold text-slate-800">
-                          <span className="text-orange-600 font-bold mr-1.5">
+                          <span className="text-orange-700 font-bold mr-1.5">
                             Q{item.questionOrder || item.questionId}.
                           </span>
                           {item.question}
@@ -172,7 +173,7 @@ export default function EvaluateSubmission({ examId, onClose }) {
                               {item.selectedAnswer || "No answer"}
                             </span>
                           </p>
-                          <p className="text-slate-400">
+                          <p className="text-slate-500">
                             Marked automatically — descriptive grading is not available for MCQ.
                           </p>
                         </div>
@@ -218,11 +219,11 @@ export default function EvaluateSubmission({ examId, onClose }) {
                                 {savingQuestionId === item.questionId ? "Saving..." : "Save Marks"}
                               </button>
                               {item.isEvaluated ? (
-                                <span className="text-[11px] text-emerald-600 font-semibold pb-2">
+                                <span className="text-[11px] text-emerald-700 font-semibold pb-2">
                                   Graded
                                 </span>
                               ) : (
-                                <span className="text-[11px] text-amber-600 font-semibold pb-2">
+                                <span className="text-[11px] text-amber-700 font-semibold pb-2">
                                   Awaiting grading
                                 </span>
                               )}
@@ -289,11 +290,11 @@ export default function EvaluateSubmission({ examId, onClose }) {
                             <div className="font-semibold text-slate-900">
                               {s.studentName || `Student #${s.studentId}`}
                             </div>
-                            <div className="text-[11px] text-slate-400">{s.studentEmail}</div>
+                            <div className="text-[11px] text-slate-500">{s.studentEmail}</div>
                           </td>
                           <td className="py-2.5 px-3 font-mono text-xs">
                             {s.marksObtained} / {s.totalMarks}
-                            <span className="text-slate-400"> ({Math.round(s.percentage)}%)</span>
+                            <span className="text-slate-500"> ({Math.round(s.percentage)}%)</span>
                           </td>
                           <td className="py-2.5 px-3">
                             <span
@@ -307,11 +308,11 @@ export default function EvaluateSubmission({ examId, onClose }) {
                           </td>
                           <td className="py-2.5 px-3 text-right">
                             {isInProgress ? (
-                              <span className="text-[11px] text-slate-400">Not submitted</span>
+                              <span className="text-[11px] text-slate-500">Not submitted</span>
                             ) : (
                               <button
                                 onClick={() => openEvaluation(s)}
-                                className="px-2.5 py-1 text-xs font-semibold text-orange-600 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-colors inline-flex items-center gap-1"
+                                className="px-2.5 py-1 text-xs font-semibold text-orange-700 hover:text-orange-700 hover:bg-orange-50 rounded-lg transition-colors inline-flex items-center gap-1"
                               >
                                 <Icon name="eye" className="w-3.5 h-3.5" />
                                 {isPending ? "Grade" : "Review"}

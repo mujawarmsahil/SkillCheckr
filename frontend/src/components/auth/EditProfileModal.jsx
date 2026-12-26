@@ -299,12 +299,15 @@ export default function EditProfileModal({ isOpen, onClose }) {
   return (
     <div className="fixed inset-0 z-50 overflow-y-auto bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 md:p-6 overscroll-contain">
       <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Edit profile"
         className="relative bg-white rounded-2xl sm:rounded-3xl shadow-2xl max-w-xl w-full max-h-[92vh] sm:max-h-[90vh] flex flex-col overflow-hidden border border-slate-100 animate-in fade-in zoom-in-95 duration-150 my-auto"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between px-4 sm:px-6 md:px-8 py-3.5 sm:py-5 border-b border-slate-100 bg-slate-50/80 shrink-0">
           <div className="flex items-center gap-3 min-w-0 mr-2">
-            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-100 text-orange-600 flex items-center justify-center shrink-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-orange-100 text-orange-700 flex items-center justify-center shrink-0">
               <Icon name="edit" className="w-4 h-4 sm:w-5 sm:h-5" />
             </div>
             <div className="min-w-0 flex-1">
@@ -316,7 +319,7 @@ export default function EditProfileModal({ isOpen, onClose }) {
           </div>
           <button
             onClick={onClose}
-            className="p-1.5 sm:p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors shrink-0"
+            className="p-1.5 sm:p-2 text-slate-500 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-colors shrink-0"
             aria-label="Close modal"
           >
             <Icon name="x" className="w-5 h-5" />
@@ -340,7 +343,7 @@ export default function EditProfileModal({ isOpen, onClose }) {
 
               <div className="flex flex-col sm:flex-row items-center sm:items-start md:items-center gap-4 sm:gap-5 p-3.5 sm:p-4 rounded-2xl bg-slate-50 border border-slate-100">
                 <div className="relative group shrink-0">
-                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-orange-500 text-white flex items-center justify-center font-bold text-xl sm:text-2xl shadow-md overflow-hidden border-2 border-white shrink-0">
+                  <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-orange-700 text-white flex items-center justify-center font-bold text-xl sm:text-2xl shadow-md overflow-hidden border-2 border-white shrink-0">
                     {formData.profileImage ? (
                       <img
                         src={formData.profileImage}
@@ -355,7 +358,7 @@ export default function EditProfileModal({ isOpen, onClose }) {
 
                 <div className="flex-1 text-center sm:text-left space-y-2 w-full sm:w-auto">
                   <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5">
-                    <label className="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex-1 sm:flex-initial">
+                    <label className="cursor-pointer inline-flex items-center justify-center gap-1.5 px-3.5 sm:px-4 py-2 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 text-white rounded-xl text-xs font-bold shadow-sm transition-all flex-1 sm:flex-initial">
                       <Icon name="camera" className="w-4 h-4" />
                       <span>Upload Photo</span>
                       <input
@@ -495,7 +498,7 @@ export default function EditProfileModal({ isOpen, onClose }) {
                       <div
                         className={`w-5 h-5 rounded-lg border-2 flex items-center justify-center transition-all duration-200 shrink-0 ${
                           changePassword
-                            ? "bg-orange-500 border-orange-500 text-white shadow-sm shadow-orange-500/25"
+                            ? "bg-orange-700 border-orange-500 text-white shadow-sm shadow-orange-500/25"
                             : "bg-white border-slate-300 group-hover:border-orange-300"
                         } peer-focus-visible:ring-2 peer-focus-visible:ring-orange-500 peer-focus-visible:ring-offset-2`}
                       >
@@ -523,7 +526,7 @@ export default function EditProfileModal({ isOpen, onClose }) {
                       Active
                     </span>
                   ) : (
-                    <span className="inline-flex items-center text-[10px] sm:text-[11px] font-semibold text-slate-400 shrink-0 ml-2">
+                    <span className="inline-flex items-center text-[10px] sm:text-[11px] font-semibold text-slate-500 shrink-0 ml-2">
                       Optional
                     </span>
                   )}
@@ -552,7 +555,8 @@ export default function EditProfileModal({ isOpen, onClose }) {
                         <button
                           type="button"
                           onClick={() => setShowOldPassword(!showOldPassword)}
-                          className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                          aria-label={showOldPassword ? "Hide current password" : "Show current password"}
+                          className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600 p-1"
                         >
                           <Icon name={showOldPassword ? "eye-off" : "eye"} className="w-4 h-4" />
                         </button>
@@ -584,7 +588,8 @@ export default function EditProfileModal({ isOpen, onClose }) {
                           <button
                             type="button"
                             onClick={() => setShowNewPassword(!showNewPassword)}
-                            className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                            aria-label={showNewPassword ? "Hide new password" : "Show new password"}
+                            className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600 p-1"
                           >
                             <Icon name={showNewPassword ? "eye-off" : "eye"} className="w-4 h-4" />
                           </button>
@@ -615,7 +620,8 @@ export default function EditProfileModal({ isOpen, onClose }) {
                           <button
                             type="button"
                             onClick={() => setShowConfirmPassword(!showConfirmPassword)}
-                            className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1"
+                            aria-label={showConfirmPassword ? "Hide confirmed password" : "Show confirmed password"}
+                            className="absolute right-2.5 sm:right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-600 p-1"
                           >
                             <Icon name={showConfirmPassword ? "eye-off" : "eye"} className="w-4 h-4" />
                           </button>
@@ -642,7 +648,7 @@ export default function EditProfileModal({ isOpen, onClose }) {
               <button
                 type="submit"
                 disabled={saving}
-                className="w-full sm:w-auto px-6 py-2.5 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 disabled:opacity-60 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-6 py-2.5 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 disabled:opacity-60 text-white rounded-xl text-xs font-bold shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
               >
                 {saving && (
                   <div className="animate-spin rounded-full h-3.5 w-3.5 border-2 border-white border-t-transparent"></div>

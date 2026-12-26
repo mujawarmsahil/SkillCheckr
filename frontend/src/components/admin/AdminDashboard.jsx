@@ -39,7 +39,7 @@ export default function AdminDashboard() {
               aria-current={isActive ? "page" : undefined}
               className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-bold transition-all whitespace-nowrap text-left ${
                 isActive
-                  ? "bg-orange-500 text-white shadow-md shadow-orange-500/20"
+                  ? "bg-orange-700 text-white shadow-md shadow-orange-500/20"
                   : "text-slate-600 hover:bg-orange-50 hover:text-orange-700"
               }`}
             >

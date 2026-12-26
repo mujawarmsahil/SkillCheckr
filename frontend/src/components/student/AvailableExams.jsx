@@ -182,7 +182,7 @@ export default function AvailableExams() {
           <h3 className="text-base font-bold text-slate-700">
             {filterType === "REGISTERED" ? "No registered exams" : "No exams available"}
           </h3>
-          <p className="text-xs text-slate-400">
+          <p className="text-xs text-slate-500">
             {filterType === "REGISTERED" ? "Browse all exams to register." : "Check back later."}
           </p>
         </div>
@@ -305,7 +305,7 @@ export default function AvailableExams() {
                           },
                         })
                       }
-                      className="w-full py-2.5 px-4 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold rounded-xl text-sm shadow-sm transition-all flex items-center justify-center gap-2"
+                      className="w-full py-2.5 px-4 bg-emerald-700 hover:bg-emerald-800 active:bg-emerald-900 text-white font-semibold rounded-xl text-sm shadow-sm transition-all flex items-center justify-center gap-2"
                     >
                       <Icon name="award" className="w-4 h-4" />
                       <span>View Result</span>
@@ -327,7 +327,7 @@ export default function AvailableExams() {
                             },
                           })
                         }
-                        className="w-full py-2.5 px-4 bg-orange-500 hover:bg-orange-600 active:bg-orange-700 text-white font-bold rounded-xl text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 animate-pulse"
+                        className="w-full py-2.5 px-4 bg-orange-700 hover:bg-orange-800 active:bg-orange-900 text-white font-bold rounded-xl text-sm shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2"
                       >
                         <Icon name="check-circle" className="w-4 h-4" />
                         <span>Start Exam →</span>
