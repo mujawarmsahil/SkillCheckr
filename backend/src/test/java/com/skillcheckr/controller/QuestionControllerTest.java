@@ -28,7 +28,6 @@ import org.springframework.http.MediaType;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.web.servlet.MockMvc;
 
-import com.skillcheckr.exception.GlobalExceptionHandler;
 import com.skillcheckr.exception.ExamInUseException;
 import com.skillcheckr.model.Exam;
 import com.skillcheckr.model.QuestionDTO;

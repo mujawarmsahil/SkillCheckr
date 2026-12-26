@@ -6,7 +6,6 @@ import java.util.Optional;
 import com.skillcheckr.model.Exam;
 import com.skillcheckr.model.ExamRegistration;
 import com.skillcheckr.model.Student;
-import com.skillcheckr.model.Subject;
 
 public interface ExamRepository {
 

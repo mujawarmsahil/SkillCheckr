@@ -25,7 +25,6 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.RequestPostProcessor;
 
 import com.skillcheckr.exception.BadRequestException;
-import com.skillcheckr.exception.GlobalExceptionHandler;
 import com.skillcheckr.model.RegistrationRequest;
 import com.skillcheckr.service.RegistrationRequestService;
 import com.skillcheckr.support.TestAuth;
