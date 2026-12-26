@@ -56,7 +56,7 @@ dependencies. Neither is source.
   `vi.clearAllMocks()` after each test.
 - `frontend/.env.example` documents only `VITE_API_URL`; the default is
   `http://localhost:8080`. Vite variables are public and bundled into the client.
-- CI uses Node.js 22.12.0, even though the README states a lower minimum.
+- CI uses Node.js 22.22.2, even though the README states a lower minimum.
 
 ## Provider tree and routing
 
