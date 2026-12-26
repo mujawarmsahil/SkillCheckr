@@ -53,7 +53,7 @@ export default function TakeExam() {
 
   const { timeLeftSeconds, isAttemptExpired, formattedTime } = useExamTimer({
     expiresAt: attemptSession?.expiresAt,
-    onExpire: () => submitExamRef.current?.(),
+    onExpire: () => submitExamRef.current?.({ timeExpired: true }),
     active: !resultData && !loading,
     showWarning,
   });
@@ -77,7 +77,7 @@ export default function TakeExam() {
     isMcqExam: isMcq,
   });
 
-  const submitExam = useCallback(async () => {
+  const submitExam = useCallback(async ({ timeExpired = false } = {}) => {
     if (isSubmittingRef.current) return;
     isSubmittingRef.current = true;
     setIsSubmitting(true);
@@ -93,7 +93,11 @@ export default function TakeExam() {
       // Nothing may be submitted while an answer is still unsaved: the server rejects an answer
       // for an attempt that is already submitted, so a late save would silently lose the text.
       const answersSaved = await flushPendingSaves();
-      if (!answersSaved) {
+      if (!answersSaved && timeExpired) {
+        // Once time is up the server rejects every further save, so retrying cannot help.
+        // Submit what was saved instead of leaving the student on an expired, unsubmitted exam.
+        showWarning("Your last change could not be saved before time ran out. Submitting the saved answers.");
+      } else if (!answersSaved) {
         showError("Some answers could not be saved, so the exam was not submitted. Please try again.");
         return;
       }
@@ -118,6 +122,7 @@ export default function TakeExam() {
     resumeSaves,
     showError,
     showSuccess,
+    showWarning,
     setResultData,
     suspendSaves,
   ]);

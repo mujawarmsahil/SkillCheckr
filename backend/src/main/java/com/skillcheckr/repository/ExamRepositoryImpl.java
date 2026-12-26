@@ -22,6 +22,7 @@ import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.support.GeneratedKeyHolder;
 import org.springframework.jdbc.support.KeyHolder;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import com.skillcheckr.constant.ExamConstants;
 import com.skillcheckr.exception.BadRequestException;
@@ -262,6 +263,8 @@ public class ExamRepositoryImpl implements ExamRepository {
 	}
 
 	@Override
+	// Called from a scheduled job with no surrounding transaction; a bulk UPDATE needs one.
+	@Transactional
 	public void syncExamStatuses() {
 		examRepository.syncExamStatuses();
 	}

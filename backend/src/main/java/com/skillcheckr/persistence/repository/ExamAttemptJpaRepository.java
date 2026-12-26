@@ -25,8 +25,11 @@ public interface ExamAttemptJpaRepository extends JpaRepository<ExamAttemptEntit
     List<Object[]> findInProgressAttemptsAfterIdRaw(@Param("status") String status,
             @Param("afterAttemptId") int afterAttemptId, @Param("limit") int limit);
 
-    @Query(value = "SELECT EXISTS (SELECT 1 FROM exam_attempt WHERE exam_id = :examId)", nativeQuery = true)
-    Boolean existsForExam(@Param("examId") int examId);
+    // Derived exists queries return a real boolean on every database. A native "SELECT EXISTS"
+    // comes back from MySQL as a number, which cannot be read as Boolean.
+    boolean existsByExamId(Integer examId);
+
+    boolean existsByStudentIdAndStatus(Integer studentId, String status);
 
     @Modifying
     @Query("UPDATE ExamAttemptEntity a SET a.status = :submitted, a.submittedAt = :submittedAt "

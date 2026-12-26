@@ -1,11 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, Suspense, lazy } from "react";
 import { useParams, useNavigate, Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
-import AdminDashboard from "../components/admin/AdminDashboard";
-import TeacherDashboard from "../components/teacher/TeacherDashboard";
-import StudentDashboard from "../components/student/StudentDashboard";
 import EditProfileModal from "../components/auth/EditProfileModal";
 import { Icon } from "../components/common/Icons";
+import Chatbot from "../components/common/Chatbot";
+import PageLoader from "../components/common/PageLoader";
+
+// Each role only downloads its own dashboard (the admin one pulls in the charting library).
+const AdminDashboard = lazy(() => import("../components/admin/AdminDashboard"));
+const TeacherDashboard = lazy(() => import("../components/teacher/TeacherDashboard"));
+const StudentDashboard = lazy(() => import("../components/student/StudentDashboard"));
 
 export default function DashboardPage() {
   const { role: urlRole } = useParams();
@@ -78,10 +82,14 @@ export default function DashboardPage() {
       </div>
 
       <div className="w-full max-w-[1536px] mx-auto px-4 sm:px-8 lg:px-12 py-8">
-        {activeRole === "admin" && <AdminDashboard />}
-        {activeRole === "teacher" && <TeacherDashboard />}
-        {activeRole === "student" && <StudentDashboard />}
+        <Suspense fallback={<PageLoader />}>
+          {activeRole === "admin" && <AdminDashboard />}
+          {activeRole === "teacher" && <TeacherDashboard />}
+          {activeRole === "student" && <StudentDashboard />}
+        </Suspense>
       </div>
+
+      <Chatbot />
 
       <EditProfileModal
         isOpen={isEditProfileOpen}

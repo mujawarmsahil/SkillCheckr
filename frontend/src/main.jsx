@@ -1,4 +1,4 @@
-import { StrictMode } from "react";
+import { StrictMode, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 import {
   createBrowserRouter,
@@ -14,14 +14,17 @@ import { ToastProvider } from "./context/ToastContext";
 
 import App from "./App";
 import Home from "./components/public/Home";
-import About from "./components/public/About";
-import Blog from "./components/public/Blog";
-import Contact from "./components/public/Contact";
-import Authentication from "./components/auth/Authentication";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import DashboardRedirect from "./components/auth/DashboardRedirect";
-import DashboardPage from "./pages/DashboardPage";
-import TakeExam from "./components/student/TakeExam";
+import PageLoader from "./components/common/PageLoader";
+
+// Route-level code splitting: these pages are downloaded only when first visited.
+const About = lazy(() => import("./components/public/About"));
+const Blog = lazy(() => import("./components/public/Blog"));
+const Contact = lazy(() => import("./components/public/Contact"));
+const Authentication = lazy(() => import("./components/auth/Authentication"));
+const DashboardPage = lazy(() => import("./pages/DashboardPage"));
+const TakeExam = lazy(() => import("./components/student/TakeExam"));
 
 const router = createBrowserRouter(
   createRoutesFromElements(
@@ -29,12 +32,12 @@ const router = createBrowserRouter(
       {/* Public Pages with Layout Header & Footer */}
       <Route path="/" element={<App />}>
         <Route index element={<Home />} />
-        <Route path="about" element={<About />} />
-        <Route path="blog" element={<Blog />} />
-        <Route path="contact" element={<Contact />} />
+        <Route path="about" element={<Suspense fallback={<PageLoader />}><About /></Suspense>} />
+        <Route path="blog" element={<Suspense fallback={<PageLoader />}><Blog /></Suspense>} />
+        <Route path="contact" element={<Suspense fallback={<PageLoader />}><Contact /></Suspense>} />
       </Route>
 
-      <Route path="/authentication" element={<Authentication />} />
+      <Route path="/authentication" element={<Suspense fallback={<PageLoader />}><Authentication /></Suspense>} />
       <Route path="/login" element={<Navigate to="/authentication" replace />} />
       <Route path="/signup" element={<Navigate to="/authentication" replace />} />
 
@@ -50,7 +53,9 @@ const router = createBrowserRouter(
         path="/dashboard/:role"
         element={
           <ProtectedRoute>
-            <DashboardPage />
+            <Suspense fallback={<PageLoader />}>
+              <DashboardPage />
+            </Suspense>
           </ProtectedRoute>
         }
       />
@@ -58,7 +63,9 @@ const router = createBrowserRouter(
         path="/user/:role"
         element={
           <ProtectedRoute>
-            <DashboardPage />
+            <Suspense fallback={<PageLoader />}>
+              <DashboardPage />
+            </Suspense>
           </ProtectedRoute>
         }
       />
@@ -67,7 +74,9 @@ const router = createBrowserRouter(
         path="/take-exam/:examId"
         element={
           <ProtectedRoute allowedRoles={["Student"]}>
-            <TakeExam />
+            <Suspense fallback={<PageLoader />}>
+              <TakeExam />
+            </Suspense>
           </ProtectedRoute>
         }
       />
