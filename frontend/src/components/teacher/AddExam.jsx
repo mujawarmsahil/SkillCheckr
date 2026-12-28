@@ -612,7 +612,7 @@ export default function AddExam({ onExamCreated }) {
             <div>
               <h3 className="text-sm font-bold text-slate-800">Student question-bank download</h3>
               <p className="text-xs text-slate-500 mt-1">
-                By default, students can download a PDF generated from the questions below.
+                After the exam window closes, students can download a PDF generated from the questions below.
                 Optionally upload a different question-only PDF (maximum 10 MB). Exam questions
                 must still be entered below for the online exam.
               </p>

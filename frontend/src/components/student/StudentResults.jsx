@@ -2,6 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import { Icon } from "../common/Icons";
+import QuestionBankViewer from "../common/QuestionBankViewer";
 import { formatUtcTimestamp } from "../../utils/dateUtils";
 import { getStudentResults } from "../../api/resultApi";
 import { RESULT_STATUS } from "../../constants/resultConstants";
@@ -12,6 +13,7 @@ export default function StudentResults() {
   const { showError } = useToast();
   const [results, setResults] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [questionBankExam, setQuestionBankExam] = useState(null);
 
   const fetchResults = useCallback(async () => {
     setLoading(true);
@@ -124,6 +126,7 @@ export default function StudentResults() {
                   <th className="py-3.5 px-4">Percentage</th>
                   <th className="py-3.5 px-4">Status</th>
                   <th className="py-3.5 px-4 text-right">Date Completed</th>
+                  <th className="py-3.5 px-4 text-right">Question Bank</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-slate-700">
@@ -184,6 +187,20 @@ export default function StudentResults() {
                       <td className="py-3.5 px-4 text-right text-xs text-slate-500">
                         {formatUtcTimestamp(submittedAt)}
                       </td>
+                      <td className="py-3.5 px-4 text-right">
+                        {(r.answer_key_released ?? r.answerKeyReleased) ? (
+                          <button
+                            type="button"
+                            aria-label={`View question bank for ${examName}`}
+                            onClick={() => setQuestionBankExam({ examId: r.exam_id ?? r.examId, examName })}
+                            className="text-xs font-semibold text-indigo-800 hover:underline"
+                          >
+                            View PDF
+                          </button>
+                        ) : (
+                          <span className="text-xs text-slate-500">After exam closes</span>
+                        )}
+                      </td>
                     </tr>
                   );
                 })}
@@ -191,6 +208,10 @@ export default function StudentResults() {
             </table>
           </div>
         </div>
+      )}
+
+      {questionBankExam && (
+        <QuestionBankViewer exam={questionBankExam} onClose={() => setQuestionBankExam(null)} />
       )}
     </div>
   );

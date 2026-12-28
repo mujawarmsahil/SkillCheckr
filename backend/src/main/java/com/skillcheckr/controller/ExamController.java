@@ -49,6 +49,7 @@ import com.skillcheckr.service.ExamService;
 import com.skillcheckr.service.ExamSubmissionService;
 import com.skillcheckr.service.QuestionBankService;
 import com.skillcheckr.service.QuestionService;
+import com.skillcheckr.service.StudentPaperAccessPolicy;
 import com.skillcheckr.validation.RequestValueParser;
 
 import jakarta.servlet.http.HttpServletRequest;
@@ -71,6 +72,9 @@ public class ExamController {
 
     @Autowired
     private QuestionBankService questionBankService;
+
+    @Autowired
+    private StudentPaperAccessPolicy studentPaperAccessPolicy;
 
     @PostMapping("")
     @PreAuthorize("hasRole('ADMIN') or hasRole('TEACHER')")
@@ -122,6 +126,7 @@ public class ExamController {
         Exam exam = requireExam(examId);
         if (principal.isStudent()) {
             requireStudentVisibleExam(exam);
+            studentPaperAccessPolicy.requireQuestionBankAccess(exam);
         } else {
             AuthGuard.requireExamAccess(request, exam);
         }
@@ -201,6 +206,7 @@ public class ExamController {
         Exam exam = requireExam(examId);
         if (principal.isStudent()) {
             requireStudentVisibleExam(exam);
+            studentPaperAccessPolicy.requireQuestionAccess(exam, principal.getRoleId());
         } else {
             AuthGuard.requireExamAccess(request, exam);
         }

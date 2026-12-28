@@ -21,6 +21,9 @@ export function useAttemptAnswers({
   // One promise per question, chained so two saves for the same question are never in flight at
   // the same time. An earlier, slower save landing after a later one would restore stale text.
   const inFlightRef = useRef({});
+  // Latest answer per question that the server has not confirmed. An entry stays here when its save
+  // fails, so flushPendingSaves() can send it again instead of losing it silently.
+  const unsavedRef = useRef({});
   // Set once submission has started. After that no further save may be sent, because the backend
   // rejects answers for a submitted attempt.
   const savesSuspendedRef = useRef(false);
@@ -60,14 +63,22 @@ export function useAttemptAnswers({
   /**
    * Appends a save behind any save already running for the same question and returns a promise
    * that resolves to true when the answer was persisted. A failure of an earlier save does not
-   * block the queue, it is only reported through the promise this call hands back.
+   * block the queue. The answer stays in unsavedRef until it, or a newer one, is persisted.
    */
   const enqueueSave = useCallback(
     (questionId, payload) => {
+      const entry = { questionId, payload };
+      unsavedRef.current[questionId] = entry;
       const previous = inFlightRef.current[questionId] || Promise.resolve();
       const next = previous
         .catch(() => false)
         .then(() => saveAnswerToBackend(questionId, payload))
+        .then((saved) => {
+          if (saved && unsavedRef.current[questionId] === entry) {
+            delete unsavedRef.current[questionId];
+          }
+          return saved;
+        })
         .finally(() => {
           if (inFlightRef.current[questionId] === next) {
             delete inFlightRef.current[questionId];
@@ -195,11 +206,12 @@ export function useAttemptAnswers({
   );
 
   /**
-   * Sends every text answer that is still sitting behind the debounce and waits until all saves
-   * are finished. Callers must not submit the exam until this resolves, otherwise the submission
-   * reaches the server before the answer and the server rejects the late save.
+   * Sends every text answer that is still sitting behind the debounce, resends every answer whose
+   * last save failed, and waits until all saves are finished. Callers must not submit the exam
+   * until this resolves, otherwise the submission reaches the server before the answer and the
+   * server rejects the late save.
    *
-   * @returns true when every answer reached the server, false when at least one save failed
+   * @returns true when every answer reached the server, false when at least one is still unsaved
    */
   const flushPendingSaves = useCallback(async () => {
     const timers = answerSaveTimersRef.current;
@@ -211,16 +223,23 @@ export function useAttemptAnswers({
     const pending = pendingTextRef.current;
     pendingTextRef.current = {};
 
-    const flushed = Object.values(pending).map((entry) =>
-      enqueueSave(entry.questionId, { textAnswer: entry.value })
-    );
+    Object.values(pending).forEach((entry) => {
+      enqueueSave(entry.questionId, { textAnswer: entry.value });
+    });
 
-    // Saves that were already running when the flush started have to be awaited too, otherwise
-    // the exam could be submitted while one of them is still in flight.
-    const running = Object.values(inFlightRef.current);
+    // Anything unsaved without a running save has already failed once, so it is sent again.
+    Object.entries(unsavedRef.current).forEach(([key, entry]) => {
+      if (!inFlightRef.current[key]) {
+        enqueueSave(entry.questionId, entry.payload);
+      }
+    });
 
-    const results = await Promise.all([...flushed, ...running]);
-    return results.every(Boolean);
+    // Every running save has to finish, including one started while this flush was waiting,
+    // otherwise the exam could be submitted while an answer is still in flight.
+    while (Object.keys(inFlightRef.current).length > 0) {
+      await Promise.all(Object.values(inFlightRef.current));
+    }
+    return Object.keys(unsavedRef.current).length === 0;
   }, [enqueueSave]);
 
   const suspendSaves = useCallback(() => {

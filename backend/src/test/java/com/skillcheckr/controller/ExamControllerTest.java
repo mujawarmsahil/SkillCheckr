@@ -3,6 +3,7 @@ package com.skillcheckr.controller;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -52,6 +53,7 @@ import com.skillcheckr.exception.AttemptStartException;
 import com.skillcheckr.exception.BadRequestException;
 import com.skillcheckr.exception.ExamInUseException;
 import com.skillcheckr.exception.ExamSubmissionException;
+import com.skillcheckr.exception.ForbiddenException;
 import com.skillcheckr.exception.GlobalExceptionHandler;
 import com.skillcheckr.model.AttemptAnswerResponse;
 import com.skillcheckr.model.AttemptStartResult;
@@ -69,6 +71,7 @@ import com.skillcheckr.service.ExamService;
 import com.skillcheckr.service.ExamSubmissionService;
 import com.skillcheckr.service.QuestionBankService;
 import com.skillcheckr.service.QuestionService;
+import com.skillcheckr.service.StudentPaperAccessPolicy;
 import com.skillcheckr.support.TestAuth;
 
 @ExtendWith(MockitoExtension.class)
@@ -93,6 +96,9 @@ class ExamControllerTest {
 
     @Mock
     private QuestionBankService questionBankService;
+
+    @Mock
+    private StudentPaperAccessPolicy studentPaperAccessPolicy;
 
     @InjectMocks
     private ExamController examController;
@@ -603,6 +609,30 @@ class ExamControllerTest {
                 .andExpect(status().isOk())
                 .andExpect(content().contentType(MediaType.APPLICATION_PDF))
                 .andExpect(content().bytes(new byte[] { 1, 2, 3 }));
+    }
+
+    @Test
+    void getQuestionsForExam_refusesAStudentWithoutPaperAccess() throws Exception {
+        Exam exam = ownedExam(1);
+        when(examService.getExamById(1)).thenReturn(Optional.of(exam));
+        doThrow(new ForbiddenException("Start the exam to see its questions."))
+                .when(studentPaperAccessPolicy).requireQuestionAccess(exam, STUDENT_ID);
+
+        mockMvc.perform(get("/api/exams/1/questions").with(TestAuth.asStudent(STUDENT_ID)))
+                .andExpect(status().isForbidden());
+        verify(questionService, never()).getStudentQuestionsByExamId(1);
+    }
+
+    @Test
+    void downloadQuestionBank_refusesAStudentBeforeTheWindowCloses() throws Exception {
+        Exam exam = ownedExam(1);
+        when(examService.getExamById(1)).thenReturn(Optional.of(exam));
+        doThrow(new ForbiddenException("The question bank is available after the exam window closes."))
+                .when(studentPaperAccessPolicy).requireQuestionBankAccess(exam);
+
+        mockMvc.perform(get("/api/exams/1/question-bank").with(TestAuth.asStudent(STUDENT_ID)))
+                .andExpect(status().isForbidden());
+        verify(questionBankService, never()).getStudentDocument(any());
     }
 
     @Test

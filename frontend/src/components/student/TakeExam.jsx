@@ -93,7 +93,7 @@ export default function TakeExam() {
       // Nothing may be submitted while an answer is still unsaved: the server rejects an answer
       // for an attempt that is already submitted, so a late save would silently lose the text.
       const answersSaved = await flushPendingSaves();
-      if (!answersSaved && timeExpired) {
+      if (!answersSaved && (timeExpired || isAttemptExpired)) {
         // Once time is up the server rejects every further save, so retrying cannot help.
         // Submit what was saved instead of leaving the student on an expired, unsubmitted exam.
         showWarning("Your last change could not be saved before time ran out. Submitting the saved answers.");
@@ -119,6 +119,7 @@ export default function TakeExam() {
     attemptSession?.attemptId,
     examId,
     flushPendingSaves,
+    isAttemptExpired,
     resumeSaves,
     showError,
     showSuccess,

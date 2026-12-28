@@ -177,7 +177,8 @@ must not be edited.
 `V3__add_exam_question_bank.sql` adds optional per-exam student PDF storage.
 Teachers may upload a question-only PDF while their exam is pending approval.
 Administrators can preview the question bank during review, and students can
-preview or download it only once the exam is approved. When no PDF is uploaded,
+preview or download it only after the exam window closes. Before then, exam
+questions are returned only to a student who has started an attempt. When no PDF is uploaded,
 PDFBox generates one from student-safe question data and excludes correct
 options and descriptive sample answers. Typed questions and reference answers
 continue to use the existing `question` and `answer` tables. Uploaded PDFs are

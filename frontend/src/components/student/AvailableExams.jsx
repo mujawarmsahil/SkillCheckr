@@ -11,7 +11,6 @@ import {
 import { getStudentResults } from "../../api/resultApi";
 import { parseExamSchedule } from "../../utils/dateUtils";
 import { QUESTION_TYPES } from "../../constants/examConstants";
-import QuestionBankViewer from "../common/QuestionBankViewer";
 
 export default function AvailableExams() {
   const [exams, setExams] = useState([]);
@@ -19,7 +18,6 @@ export default function AvailableExams() {
   const [registeredExamsMap, setRegisteredExamsMap] = useState({});
   const [loading, setLoading] = useState(true);
   const [registeringId, setRegisteringId] = useState(null);
-  const [questionBankExam, setQuestionBankExam] = useState(null);
   const [search, setSearch] = useState("");
   const [filterType, setFilterType] = useState("ALL"); // ALL, REGISTERED, MCQ, QUESTION_ANSWER
   const [currentTime, setCurrentTime] = useState(new Date());
@@ -282,15 +280,6 @@ export default function AvailableExams() {
                   </div>
                 </div>
 
-                <button
-                  type="button"
-                  onClick={() => setQuestionBankExam(exam)}
-                  className="w-full py-2.5 px-4 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-800 font-semibold rounded-xl text-sm transition-colors flex items-center justify-center gap-2"
-                >
-                  <Icon name="file-text" className="w-4 h-4" />
-                  View Question Bank (PDF)
-                </button>
-
                 <div className="pt-1">
                   {isSubmitted ? (
                     <button
@@ -392,9 +381,6 @@ export default function AvailableExams() {
             );
           })}
         </div>
-      )}
-      {questionBankExam && (
-        <QuestionBankViewer exam={questionBankExam} onClose={() => setQuestionBankExam(null)} />
       )}
     </div>
   );
