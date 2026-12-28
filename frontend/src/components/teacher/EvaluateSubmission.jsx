@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect, useCallback, useRef } from "react";
 import {
   getExamSubmissions,
   getEvaluationItems,
@@ -19,6 +19,9 @@ export default function EvaluateSubmission({ examId, onClose }) {
   const [loadingItems, setLoadingItems] = useState(false);
   const [savingQuestionId, setSavingQuestionId] = useState(null);
   const [draftMarks, setDraftMarks] = useState({});
+  // The attempt on screen. Question ids repeat across attempts, so a response that arrives after
+  // the teacher moved to another student must not be applied.
+  const openAttemptIdRef = useRef(null);
 
   const fetchSubmissions = useCallback(async () => {
     setLoading(true);
@@ -38,15 +41,21 @@ export default function EvaluateSubmission({ examId, onClose }) {
 
   const openEvaluation = async (submission) => {
     const attemptId = submission.attemptId;
+    openAttemptIdRef.current = attemptId;
     setSelectedAttempt({ attemptId, submission });
     setLoadingItems(true);
     setItems([]);
+    setDraftMarks({});
+    setSavingQuestionId(null);
     try {
-      setItems(await getEvaluationItems(examId, attemptId));
+      const loadedItems = await getEvaluationItems(examId, attemptId);
+      if (openAttemptIdRef.current === attemptId) setItems(loadedItems);
     } catch (err) {
-      showError(err.message || "Failed to load the submitted answers");
+      if (openAttemptIdRef.current === attemptId) {
+        showError(err.message || "Failed to load the submitted answers");
+      }
     } finally {
-      setLoadingItems(false);
+      if (openAttemptIdRef.current === attemptId) setLoadingItems(false);
     }
   };
 
@@ -70,22 +79,25 @@ export default function EvaluateSubmission({ examId, onClose }) {
       return;
     }
 
+    const { attemptId } = selectedAttempt;
     setSavingQuestionId(questionId);
     try {
-      await awardAnswerMarks(examId, selectedAttempt.attemptId, questionId, value);
-      setItems((prev) =>
-        prev.map((row) =>
-          row.questionId === questionId
-            ? { ...row, awardedMarks: value, isEvaluated: true }
-            : row
-        )
-      );
+      await awardAnswerMarks(examId, attemptId, questionId, value);
+      if (openAttemptIdRef.current === attemptId) {
+        setItems((prev) =>
+          prev.map((row) =>
+            row.questionId === questionId
+              ? { ...row, awardedMarks: value, isEvaluated: true }
+              : row
+          )
+        );
+      }
       showSuccess(`Marks awarded for question ${item.questionOrder}.`);
       await fetchSubmissions();
     } catch (err) {
       showError(err.message || "Failed to award marks");
     } finally {
-      setSavingQuestionId(null);
+      if (openAttemptIdRef.current === attemptId) setSavingQuestionId(null);
     }
   };
 

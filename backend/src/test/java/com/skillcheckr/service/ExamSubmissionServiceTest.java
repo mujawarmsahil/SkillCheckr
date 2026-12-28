@@ -263,7 +263,6 @@ class ExamSubmissionServiceTest {
     @Test
     void awardAnswerMarks_recomputesTheResultAndClearsThePendingStatus() {
         attempt.setStatus(ExamConstants.ATTEMPT_STATUS_SUBMITTED);
-        when(examAttemptRepository.findById(ATTEMPT_ID)).thenReturn(attempt);
         when(examQuestionRepository.findByExamId(EXAM_ID)).thenReturn(List.of(
                 assignment(100, ExamConstants.QUESTION_TYPE_MCQ, 5),
                 assignment(102, ExamConstants.QUESTION_TYPE_QUESTION_ANSWER, 5)));
@@ -281,6 +280,7 @@ class ExamSubmissionServiceTest {
         assertThat(result.getMarksObtained()).isEqualTo(9);
         assertThat(result.getQuestionBreakdown()).hasSize(1);
         verify(attemptAnswerRepository).updateMarks(ATTEMPT_ID, 102, 4);
+        verify(examAttemptRepository).findByIdForUpdate(ATTEMPT_ID);
         verify(resultRepository).updateResultAfterEvaluation(ATTEMPT_ID, 9, 10, 4, 90.0,
                 ExamConstants.RESULT_STATUS_PASS);
     }
@@ -288,7 +288,6 @@ class ExamSubmissionServiceTest {
     @Test
     void awardAnswerMarks_recordsMarksForAQuestionTheStudentSkipped() {
         attempt.setStatus(ExamConstants.ATTEMPT_STATUS_SUBMITTED);
-        when(examAttemptRepository.findById(ATTEMPT_ID)).thenReturn(attempt);
         when(examQuestionRepository.findByExamId(EXAM_ID)).thenReturn(List.of(
                 assignment(100, ExamConstants.QUESTION_TYPE_MCQ, 5),
                 assignment(102, ExamConstants.QUESTION_TYPE_QUESTION_ANSWER, 5)));
@@ -309,7 +308,6 @@ class ExamSubmissionServiceTest {
     @Test
     void awardAnswerMarks_refusesToGradeAMultipleChoiceQuestion() {
         attempt.setStatus(ExamConstants.ATTEMPT_STATUS_SUBMITTED);
-        when(examAttemptRepository.findById(ATTEMPT_ID)).thenReturn(attempt);
 
         assertThatThrownBy(() -> service.awardAnswerMarks(EXAM_ID, ATTEMPT_ID, 100, 5))
                 .isInstanceOf(ExamSubmissionException.class)
@@ -319,7 +317,6 @@ class ExamSubmissionServiceTest {
     @Test
     void awardAnswerMarks_rejectsMarksAboveTheQuestionValue() {
         attempt.setStatus(ExamConstants.ATTEMPT_STATUS_SUBMITTED);
-        when(examAttemptRepository.findById(ATTEMPT_ID)).thenReturn(attempt);
         when(examQuestionRepository.findByExamId(EXAM_ID)).thenReturn(List.of(
                 assignment(100, ExamConstants.QUESTION_TYPE_MCQ, 5),
                 assignment(102, ExamConstants.QUESTION_TYPE_QUESTION_ANSWER, 5)));
@@ -332,7 +329,6 @@ class ExamSubmissionServiceTest {
     @Test
     void awardAnswerMarks_refusesAQuestionThatIsNotPartOfTheExam() {
         attempt.setStatus(ExamConstants.ATTEMPT_STATUS_SUBMITTED);
-        when(examAttemptRepository.findById(ATTEMPT_ID)).thenReturn(attempt);
 
         assertThatThrownBy(() -> service.awardAnswerMarks(EXAM_ID, ATTEMPT_ID, 777, 1))
                 .isInstanceOf(ExamSubmissionException.class)

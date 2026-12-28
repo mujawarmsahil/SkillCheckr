@@ -372,6 +372,35 @@ describe("MCQ answers", () => {
     expect(payloads()).toEqual([{ questionId: 9, payload: { selectedAnswerId: 100 } }]);
   });
 
+  it("resends a failed save on flush and reports failure until it is stored", async () => {
+    saveAttemptAnswer.mockRejectedValueOnce(new Error("network down"));
+    saveAttemptAnswer.mockRejectedValueOnce(new Error("network down"));
+    const { result } = renderAnswers({ isMcqExam: true });
+    await actDrain(() => result.current.handleSelectOption(mcqQuestion, "option2", "B"));
+
+    const outcomes = [];
+    await actDrain(async () => outcomes.push(await result.current.flushPendingSaves()));
+    await actDrain(async () => outcomes.push(await result.current.flushPendingSaves()));
+
+    expect(outcomes).toEqual([false, true]);
+    expect(payloads()).toEqual(Array(3).fill({ questionId: 9, payload: { selectedAnswerId: 200 } }));
+  });
+
+  it("does not resend a failed answer that a newer save replaced", async () => {
+    saveAttemptAnswer.mockRejectedValueOnce(new Error("network down"));
+    const { result } = renderAnswers({ isMcqExam: true });
+    await actDrain(() => result.current.handleSelectOption(mcqQuestion, "option1", "A"));
+    await actDrain(() => result.current.handleSelectOption(mcqQuestion, "option2", "B"));
+
+    let ok;
+    await actDrain(async () => {
+      ok = await result.current.flushPendingSaves();
+    });
+
+    expect(ok).toBe(true);
+    expect(payloads()).toHaveLength(2);
+  });
+
   it("is waited for by a flush", async () => {
     let release;
     saveAttemptAnswer.mockImplementation(

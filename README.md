@@ -176,8 +176,10 @@ sample answers. The application cannot reliably detect answer keys inside
 arbitrary uploaded PDFs, so the teacher must confirm the uploaded PDF contains
 questions only.
 
-Students can preview or download the question bank only after an exam is
-approved. Administrators can preview it from the exam approval list before
+Students can preview or download the question bank, uploaded or generated, only
+after the exam window closes; it is linked from **My Results**. During the
+window, the exam questions are returned only to students who have started an
+attempt. Administrators can preview it from the exam approval list before
 making an approval decision. Typed questions and reference answers continue to
 use the existing question and answer tables. Flyway applies
 `backend/src/main/resources/db/migration/V3__add_exam_question_bank.sql`

@@ -76,6 +76,11 @@ public class ExamAttemptRepositoryImpl implements ExamAttemptRepository {
     }
 
     @Override
+    public boolean hasAttempt(int examId, int studentId) {
+        return attemptRepository.existsByExamIdAndStudentId(examId, studentId);
+    }
+
+    @Override
     public boolean hasInProgressAttemptForStudent(int studentId) {
         return attemptRepository.existsByStudentIdAndStatus(studentId, ExamConstants.ATTEMPT_STATUS_IN_PROGRESS);
     }

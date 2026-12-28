@@ -20,5 +20,7 @@ public interface ExamAttemptRepository {
 
     boolean hasAttemptsForExam(int examId);
 
+    boolean hasAttempt(int examId, int studentId);
+
     boolean hasInProgressAttemptForStudent(int studentId);
 }

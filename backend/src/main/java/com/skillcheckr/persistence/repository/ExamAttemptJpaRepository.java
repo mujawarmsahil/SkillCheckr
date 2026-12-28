@@ -29,6 +29,8 @@ public interface ExamAttemptJpaRepository extends JpaRepository<ExamAttemptEntit
     // comes back from MySQL as a number, which cannot be read as Boolean.
     boolean existsByExamId(Integer examId);
 
+    boolean existsByExamIdAndStudentId(Integer examId, Integer studentId);
+
     boolean existsByStudentIdAndStatus(Integer studentId, String status);
 
     @Modifying

@@ -201,8 +201,9 @@ public class ExamSubmissionServiceImpl implements ExamSubmissionService {
     @Override
     @Transactional
     public ExamResultDTO awardAnswerMarks(int examId, int attemptId, int questionId, int marks) {
-        requireExam(examId);
-        ExamAttempt attempt = examAttemptRepository.findById(attemptId);
+        // The lock has to be the first query: it serializes grading of one attempt, and the
+        // snapshot used for the total is only taken after the previous grader has committed.
+        ExamAttempt attempt = examAttemptRepository.findByIdForUpdate(attemptId);
         if (attempt == null || attempt.getExam() == null || attempt.getExam().getExamId() != examId) {
             throw new ExamSubmissionException(404, "Exam attempt not found for this exam");
         }
